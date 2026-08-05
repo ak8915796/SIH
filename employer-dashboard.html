@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employer Dashboard - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">Employer Dashboard</h1>
+
+<div class="form">
+<h3>Post a New Job</h3>
+<label>Job Title *</label>
+<input id="title" placeholder="Job Title">
+<label>Company Name *</label>
+<input id="company" placeholder="Company Name">
+<label>Location</label>
+<input id="location" placeholder="Location">
+<label>Salary</label>
+<input id="salary" placeholder="e.g. ₹8 LPA">
+<label>Job Type</label>
+<select id="type">
+  <option value="Full-time">Full-time</option>
+  <option value="Part-time">Part-time</option>
+  <option value="Internship">Internship</option>
+  <option value="Contract">Contract</option>
+</select>
+<label>Job Description</label>
+<textarea id="description" placeholder="Job Description"></textarea>
+<button onclick="addJob()">Post Job</button>
+</div>
+
+<h3 class="page-title">Posted Jobs</h3>
+<div id="jobList" class="jobs"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script src="employer.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>

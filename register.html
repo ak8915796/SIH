@@ -1,0 +1,46 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<div class="form">
+<h2 data-i18n="auth.register">Create Account</h2>
+<label data-i18n="auth.fullname">Full Name</label>
+<input id="name" data-i18n="auth.fullname" placeholder="Full Name" autocomplete="name">
+<label data-i18n="auth.email">Email</label>
+<input id="email" type="email" data-i18n="auth.email" placeholder="Email" autocomplete="email">
+<label data-i18n="auth.password">Password</label>
+<input id="password" type="password" data-i18n="auth.password" placeholder="Password (min 6 characters)" autocomplete="new-password">
+<label data-i18n="auth.iama">I am a</label>
+<select id="role">
+  <option value="seeker">Job Seeker</option>
+  <option value="employer">Employer</option>
+  <option value="admin">Admin</option>
+</select>
+<button onclick="register()" data-i18n="auth.register">Register</button>
+<p>Already registered? <a href="login.html">Login</a></p>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>
+

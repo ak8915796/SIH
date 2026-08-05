@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title" data-i18n="contact.title">Contact Us</h1>
+<div class="form">
+<label data-i18n="contact.name">Your Name</label>
+<input id="name" data-i18n="contact.name" placeholder="Your Name">
+<label data-i18n="auth.email">Email</label>
+<input id="email" type="email" data-i18n="auth.email" placeholder="Email">
+<label data-i18n="contact.subject">Subject</label>
+<input id="subject" data-i18n="contact.subject" placeholder="Subject">
+<label data-i18n="contact.message">Your Message</label>
+<textarea id="message" data-i18n="contact.message" placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="sw-register.js"></script>
+<script>
+function sendMessage() {
+  const data = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    subject: document.getElementById('subject').value.trim(),
+    message: document.getElementById('message').value.trim()
+  };
+  if (!data.name || !data.email || !data.message) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  localStorage.setItem('contactMessage', JSON.stringify(data));
+  alert('Message submitted successfully!');
+  document.querySelectorAll('input,textarea').forEach(function (e) { e.value = ''; });
+}
+</script>
+</body>
+</html>

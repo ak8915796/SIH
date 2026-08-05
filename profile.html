@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">User Profile</h1>
+
+<div class="form">
+<label>Name</label>
+<input id="name" placeholder="Full Name">
+<label>Email</label>
+<input id="email" type="email" placeholder="Email">
+<label>Skills</label>
+<input id="skills" placeholder="e.g. Java, HTML, CSS">
+<label>Resume</label>
+<input id="resume" type="file">
+<button onclick="saveProfile()">Save Profile</button>
+<button class="btn-secondary" onclick="logout()">Logout</button>
+</div>
+
+<section class="dashboard">
+<div class="job">
+<h3>My Applications</h3>
+<div id="applications"></div>
+</div>
+</section>
+
+<section class="dashboard">
+<div class="job">
+<h3>Saved Jobs</h3>
+<div id="savedJobs"></div>
+</div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script src="profile.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>
+

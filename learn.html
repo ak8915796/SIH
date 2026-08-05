@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn &amp; Upskill - Udyog Saarthi</title>
+<meta name="description" content="Learn new skills with free courses in B.Tech, BCA, BBA, B.Com, Journalism and Event Management. Enroll for free and boost your career.">
+<meta name="theme-color" content="#6f42c1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<section class="learn-hero">
+  <div class="learn-hero-inner">
+    <span class="learn-hero-badge">🎓 100% Free • Beginner Friendly</span>
+    <h1>Learn &amp; <span class="gradient-text">Upskill</span></h1>
+    <p>Free courses to build in-demand skills and boost your career. Pick a path, enroll in minutes and start learning today.</p>
+    <div class="learn-search">
+      <input id="learnSearchBox" type="text" placeholder="🔍 Search courses, skills or fields..." oninput="searchCourses()">
+    </div>
+    <div class="learn-hero-stats">
+      <div class="lh-stat"><strong id="statCourses">7</strong><span>Courses</span></div>
+      <div class="lh-stat"><strong id="statModules">0</strong><span>Modules</span></div>
+      <div class="lh-stat"><strong>6</strong><span>Career Fields</span></div>
+      <div class="lh-stat"><strong>100%</strong><span>Free</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2 class="section-title">How Learning Works</h2>
+  <p class="section-sub">Four simple steps between you and your dream job</p>
+  <div class="steps learn-steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <h3>Pick Your Path</h3>
+      <p>Choose a course that matches your degree and dream career.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <h3>Enroll Free</h3>
+      <p>One click to enroll. No fees, no hidden charges, ever.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <h3>Study Modules</h3>
+      <p>Follow a structured curriculum with practical skills.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <h3>Get Hired</h3>
+      <p>Apply your new skills to land jobs on Udyog Saarthi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2 class="section-title">Browse by Career Field</h2>
+  <p class="section-sub">Explore courses by the field you want to grow in</p>
+  <div class="category-grid learn-category-grid">
+    <a href="javascript:void(0)" class="cat-card" data-field="Engineering" onclick="filterLearn('Engineering');scrollToCourses()">
+      <span class="cat-icon">⚙️</span>
+      <h3>B.Tech</h3>
+      <p>Engineering & Technology</p>
+    </a>
+    <a href="javascript:void(0)" class="cat-card" data-field="Computer Science" onclick="filterLearn('Computer Science');scrollToCourses()">
+      <span class="cat-icon">💻</span>
+      <h3>BCA</h3>
+      <p>Computer Applications</p>
+    </a>
+    <a href="javascript:void(0)" class="cat-card" data-field="Management" onclick="filterLearn('Management');scrollToCourses()">
+      <span class="cat-icon">📈</span>
+      <h3>BBA</h3>
+      <p>Business Administration</p>
+    </a>
+    <a href="javascript:void(0)" class="cat-card" data-field="Commerce" onclick="filterLearn('Commerce');scrollToCourses()">
+      <span class="cat-icon">💰</span>
+      <h3>B.Com</h3>
+      <p>Commerce & Finance</p>
+    </a>
+    <a href="javascript:void(0)" class="cat-card" data-field="Media" onclick="filterLearn('Media');scrollToCourses()">
+      <span class="cat-icon">📰</span>
+      <h3>Journalism</h3>
+      <p>Media & Communication</p>
+    </a>
+    <a href="javascript:void(0)" class="cat-card" data-field="Hospitality" onclick="filterLearn('Hospitality');scrollToCourses()">
+      <span class="cat-icon">🎪</span>
+      <h3>Event Mgmt</h3>
+      <p>Hospitality & Events</p>
+    </a>
+  </div>
+</section>
+
+<section class="section-block enrolled-section" id="enrolledSection" style="display:none;">
+  <h2 class="section-title">🎯 My Enrolled Courses</h2>
+  <p class="section-sub">Continue where you left off</p>
+  <div id="enrolledContainer" class="course-grid enrolled-grid"></div>
+</section>
+
+<section class="section-block" id="coursesSection">
+  <h2 class="section-title">Explore Courses</h2>
+  <p class="section-sub">Choose a field that matches your dream career</p>
+  <span id="courseCount" class="course-count"></span>
+
+  <div class="learn-filter">
+    <button class="filter-btn active" id="btn-All" onclick="filterLearn('All')">All</button>
+    <button class="filter-btn" id="btn-Engineering" onclick="filterLearn('Engineering')">B.Tech</button>
+    <button class="filter-btn" id="btn-Computer Science" onclick="filterLearn('Computer Science')">BCA</button>
+    <button class="filter-btn" id="btn-Management" onclick="filterLearn('Management')">BBA</button>
+    <button class="filter-btn" id="btn-Commerce" onclick="filterLearn('Commerce')">B.Com</button>
+    <button class="filter-btn" id="btn-Media" onclick="filterLearn('Media')">Journalism</button>
+    <button class="filter-btn" id="btn-Hospitality" onclick="filterLearn('Hospitality')">Event Mgmt</button>
+  </div>
+
+  <div id="courseContainer" class="course-grid"></div>
+</section>
+
+<section class="section-block">
+  <h2 class="section-title">💬 Success Stories</h2>
+  <p class="section-sub">Learners who upskilled and got hired</p>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <p>"I completed the BCA learning path and landed a Frontend Developer role at TCS. The modules were practical and easy to follow."</p>
+      <div class="testimonial-user">
+        <span class="testimonial-avatar">A</span>
+        <div><strong>Ananya Sharma</strong><span>Frontend Developer @ TCS</span></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p>"The Event Management course helped me start my own wedding planning business. Best free resource I've found."</p>
+      <div class="testimonial-user">
+        <span class="testimonial-avatar">R</span>
+        <div><strong>Rohit Verma</strong><span>Founder, EventZ</span></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p>"After the B.Com learning path, I cracked a Bank PO exam. The finance basics gave me the confidence I needed."</p>
+      <div class="testimonial-user">
+        <span class="testimonial-avatar">S</span>
+        <div><strong>Sunita Rao</strong><span>Bank PO @ SBI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2 class="section-title">❓ Frequently Asked Questions</h2>
+  <p class="section-sub">Everything you need to know before enrolling</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Are the courses really free? <span>+</span></button>
+      <div class="faq-a"><div>Yes, every course on Udyog Saarthi Learn is completely free. No fees, no credit card, no hidden charges — enroll and start learning instantly.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do I get a certificate? <span>+</span></button>
+      <div class="faq-a"><div>Course completion is tracked under your profile's enrolled courses, which you can showcase to recruiters when applying for jobs.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How long does each course take? <span>+</span></button>
+      <div class="faq-a"><div>Duration varies by course — degree paths take 3–4 years while certifications can be completed in 6–12 months. You can learn at your own pace.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do I need to login to enroll? <span>+</span></button>
+      <div class="faq-a"><div>Yes, a free Udyog Saarthi account is required so we can save your enrolled courses and track your progress.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="learn-cta final-cta">
+  <h2>🚀 Ready to Start Your Journey?</h2>
+  <p>Upskill today, then explore thousands of verified job openings waiting for you.</p>
+  <div class="cta-btns">
+    <a href="#coursesSection" class="cta-btn cta-primary">Browse Courses</a>
+    <a href="jobs.html" class="cta-btn cta-secondary">Explore Jobs</a>
+    <a href="index.html" class="cta-btn cta-outline">Back to Home</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script src="learn.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>
+

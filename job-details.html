@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Details - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<div id="details" class="job-details"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var jobId = params.get('job');
+  var jobs = getJobs();
+  var job = jobs.find ? jobs.find(function (j) { return String(j.id) === String(jobId); }) : null;
+  var d = document.getElementById('details');
+
+  if (job) {
+    d.innerHTML =
+      '<h2>' + job.title + '</h2>' +
+      '<p class="company"><b>' + job.company + '</b></p>' +
+      '<p><b>Location:</b> ' + job.location + '</p>' +
+      '<p><b>Salary:</b> ' + job.salary + '</p>' +
+      '<p><b>Type:</b> ' + (job.type || 'Full-time') + '</p>' +
+      '<p class="desc">' + job.description + '</p>' +
+      '<div class="btn-group">' +
+      '<button class="apply-btn" onclick="applyJob(\'' + job.id + '\')">Apply Now</button>' +
+      '<button class="save-btn" onclick="saveJob(\'' + job.id + '\')">Save Job</button>' +
+      '</div>';
+  } else {
+    d.innerHTML = '<h3>Job not found. <a href="jobs.html">Browse jobs</a></h3>';
+  }
+})();
+
+function saveJob(id) {
+  var job = getJobs().find(function (j) { return String(j.id) === String(id); });
+  if (!job) return;
+  var saved = getSavedJobs();
+  if (saved.some(function (s) { return String(s.id) === String(id); })) {
+    alert('Job already saved.');
+    return;
+  }
+  saved.push(job);
+  saveSavedJobs(saved);
+  alert('Job saved successfully!');
+}
+
+function applyJob(id) {
+  if (!isLoggedIn()) {
+    alert('Please login to apply.');
+    location.href = 'login.html';
+    return;
+  }
+  var job = getJobs().find(function (j) { return String(j.id) === String(id); });
+  if (!job) return;
+  var apps = getApplications();
+  if (apps.some(function (a) { return String(a.id) === String(id); })) {
+    alert('You have already applied to this job.');
+    return;
+  }
+  var user = getCurrentUser();
+  apps.push({
+    id: job.id,
+    title: job.title,
+    company: job.company,
+    applicant: user ? user.name : 'Unknown',
+    date: new Date().toLocaleDateString(),
+    status: 'Applied'
+  });
+  saveApplications(apps);
+  alert('Application submitted successfully!');
+}
+</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

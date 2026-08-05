@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs - Udyog Saarthi</title>
+<meta name="description" content="Browse and save verified job opportunities including government jobs.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title" data-i18n="jobs.title">Find Your Perfect Job</h1>
+<p class="section-sub" data-i18n="jobs.sub">Search by title, company or location • Filter by category</p>
+
+<section class="search">
+<input type="text" id="searchInput" data-i18n="search.placeholder" placeholder="Search by title, company or location">
+<button onclick="searchJobs()" data-i18n="search.btn">Search</button>
+</section>
+
+<div id="filters" class="filters"></div>
+
+<div id="jobsContainer" class="jobs"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="data.js"></script>
+<script src="jobs.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>
