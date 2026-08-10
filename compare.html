@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Jobs - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .compare-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 30px; }
+  .compare-table { width: 100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.1); margin-top:20px; }
+  .compare-table th, .compare-table td { padding:12px 14px; border:1px solid #e5e7eb; text-align:left; vertical-align:top; }
+  .compare-table th { background:#0d6efd; color:#fff; font-size:.95rem; }
+  .compare-table td:first-child { font-weight:bold; color:#6b7280; background:#f8fafc; width:150px; }
+  .compare-table .job-title { color:#0d6efd; font-weight:bold; }
+  .compare-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .compare-actions button { flex:1; min-width:110px; }
+  .empty-compare { text-align:center; padding:40px 20px; color:#888; }
+  .toolbar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">⚖️ Compare Jobs</h1>
+<p class="section-sub">Add up to 4 jobs to compare side-by-side.</p>
+
+<div class="compare-wrap">
+  <div class="toolbar">
+    <button class="filter-btn" onclick="location.href='jobs.html'">← Back to Jobs</button>
+    <button class="filter-btn" onclick="clearCompare(); renderCompare();">🗑️ Clear All</button>
+  </div>
+  <div id="compareContainer" class="empty-compare">Loading...</div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="security.js"></script>
+<script>
+function renderCompare() {
+  const c = document.getElementById('compareContainer');
+  const list = getCompareList();
+  if (list.length === 0) {
+    c.className = 'empty-compare';
+    c.innerHTML = '<p>No jobs in your compare list yet.</p><p style="margin-top:10px;"><a class="cta-btn cta-primary" href="jobs.html" style="text-decoration:none;">Browse Jobs</a></p>';
+    return;
+  }
+  c.className = '';
+  let html = '<table class="compare-table"><thead><tr><th>Feature</th>';
+  list.forEach(function (j) {
+    html += '<th>' + j.title + '<br><button class="btn-secondary" style="margin-top:8px;padding:6px 10px;font-size:.8rem;" onclick="removeFromCompare(\'' + j.id + '\');renderCompare();">Remove</button></th>';
+  });
+  html += '</tr></thead><tbody>';
+  function row(label, valFn) {
+    html += '<tr><td>' + label + '</td>';
+    list.forEach(function (j) { html += '<td>' + valFn(j) + '</td>'; });
+    html += '</tr>';
+  }
+  row('Company', function (j) { return '<b>' + j.company + '</b>'; });
+  row('Category', function (j) { return j.category || 'General'; });
+  row('Location', function (j) { return j.location; });
+  row('Salary', function (j) { return j.salary; });
+  row('Type', function (j) { return j.type || 'Full-time'; });
+  row('Qualification', function (j) { return j.degree || 'Any'; });
+  row('Description', function (j) { return j.description || ''; });
+  row('Actions', function (j) {
+    return '<div class="compare-actions">' +
+      '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View</button>' +
+      '<button class="apply-btn" onclick="applyJob(\'' + j.id + '\')">Apply</button>' +
+      '</div>';
+  });
+  html += '</tbody></table>';
+  c.innerHTML = html;
+}
+
+function openJob(id) { location.href = 'job-details.html?job=' + id; }
+function applyJob(id) {
+  if (!isLoggedIn()) { alert('Please login to apply.'); location.href='login.html'; return; }
+  location.href = 'apply.html?job=' + id;
+}
+
+document.addEventListener('DOMContentLoaded', renderCompare);
+</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

@@ -19,7 +19,12 @@
 <label data-i18n="auth.password">Password</label>
 <input id="password" type="password" data-i18n="auth.password" placeholder="Password" autocomplete="current-password">
 <button onclick="login()" data-i18n="auth.login">Login</button>
-<p>Demo admin: email <b>admin@udyog.com</b> / password <b>admin123</b></p>
+<div class="oauth-divider"><span>or continue with</span></div>
+<div class="oauth-buttons">
+  <button type="button" class="oauth-btn oauth-google" onclick="continueWithGoogle()">&#128515; Continue with Google</button>
+  <button type="button" class="oauth-btn oauth-github" onclick="continueWithGithub()">&#128420; Continue with GitHub</button>
+</div>
+  <p>Forgot your password? <a href="forgot-password.html">Reset it</a></p>
 <p>New user? <a href="register.html">Register</a></p>
 </div>
 
@@ -31,8 +36,11 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="auth.js"></script>
+<script type="module" src="firebase-auth.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>

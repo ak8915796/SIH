@@ -6,6 +6,7 @@ function getEnrolled() {
 
 function saveEnrolled(list) {
   localStorage.setItem('enrolledCourses', JSON.stringify(list));
+  if (window.DB) window.DB.syncCollection('enrolledCourses');
 }
 
 function renderCourses(list, containerId) {
@@ -93,13 +94,16 @@ function enrollCourse(id) {
   const course = getCourses().find(function (co) { return String(co.id) === String(id); });
   if (!course) return;
   const enrolled = getEnrolled();
+const user = getCurrentUser();
   if (enrolled.some(function (e) { return String(e.id) === String(id); })) {
     enrolled.splice(enrolled.findIndex(function (e) { return String(e.id) === String(id); }), 1);
     saveEnrolled(enrolled);
+    if (window.DB) window.DB.logActivity({ email: user ? user.email : 'unknown', type: 'unenroll', detail: 'Un-enrolled from: ' + course.title });
     alert('You have been un-enrolled from "' + course.title + '".');
   } else {
     enrolled.push({ id: course.id, title: course.title, date: new Date().toLocaleDateString() });
     saveEnrolled(enrolled);
+    if (window.DB) window.DB.logActivity({ email: user ? user.email : 'unknown', type: 'enroll', detail: 'Enrolled in: ' + course.title });
     alert('Congratulations! You have enrolled in "' + course.title + '".');
   }
   renderCourses(getCourses());

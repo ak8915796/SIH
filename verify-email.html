@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify Email - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<div class="form">
+<h2>Verify Email</h2>
+<p>We've sent a verification OTP to your registered email. Enter it below to confirm your email address.</p>
+<label>Enter OTP</label>
+<input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
+<button onclick="verifyEmailOTP()">Verify Email</button>
+<button class="btn-secondary" onclick="sendVerificationOTP()">Resend OTP</button>
+<p id="verifyMsg" class="status"></p>
+</div>
+
+<div id="simConsole" class="sim-console" style="display:none;"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="security.js"></script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

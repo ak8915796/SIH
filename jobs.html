@@ -21,7 +21,42 @@
 <button onclick="searchJobs()" data-i18n="search.btn">Search</button>
 </section>
 
+<div style="text-align:center;margin-bottom:6px;">
+  <button class="filter-btn" onclick="toggleAdvancedFilters()">⚙️ Advanced Filters</button>
+  <button class="filter-btn" onclick="location.href='compare.html'">⚖️ Compare (<span id="compareCount">0</span>)</button>
+  <button class="filter-btn" onclick="location.href='job-features.html'">🤖 AI Picks & Recent</button>
+</div>
+
+<div id="advancedFilters" class="advanced-filters" style="display:none;">
+  <div class="af-row">
+    <input id="afLocation" type="text" placeholder="Location">
+    <input id="afMinSalary" type="number" placeholder="Min ₹ (LPA)" min="0">
+    <input id="afMaxSalary" type="number" placeholder="Max ₹ (LPA)" min="0">
+  </div>
+  <div class="af-row">
+    <input id="afSkills" type="text" placeholder="Skills (comma separated)">
+    <select id="afWorkMode">
+      <option value="">Work Mode: Any</option>
+      <option value="On-site">On-site</option>
+      <option value="Remote">Remote</option>
+      <option value="Hybrid">Hybrid</option>
+    </select>
+    <select id="afJobType">
+      <option value="">Job Type: Any</option>
+      <option value="Full-time">Full-time</option>
+      <option value="Part-time">Part-time</option>
+      <option value="Government">Government</option>
+    </select>
+  </div>
+  <div style="text-align:center;">
+    <button class="filter-btn active" onclick="applyAdvancedFilters()">Apply Filters</button>
+    <button class="filter-btn" onclick="clearAdvancedFilters()">Clear</button>
+  </div>
+</div>
+
 <div id="filters" class="filters"></div>
+
+<div id="recsContainer" style="padding:0 20px;"></div>
 
 <div id="jobsContainer" class="jobs"></div>
 
@@ -33,8 +68,10 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="jobs.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>

@@ -1,11 +1,13 @@
 @media (max-width:768px){
   header { flex-direction: column; text-align: center; }
   nav a { display: inline-block; margin: 5px 8px; }
+  .lang-selector { margin: 4px auto; }
   .jobs { grid-template-columns: 1fr; }
   .form { width: 90%; margin: 20px auto; }
   .search input { width: 90%; }
   .search button { margin-top: 10px; width: 90%; }
   .btn-group { flex-direction: column; }
+  .oauth-buttons { width: 100%; }
   .hero h1 { font-size: 1.8rem; }
   .hero button { margin-top: 12px; display: inline-block; }
   .hero-btn2 { margin-left: 0; }
@@ -31,4 +33,14 @@
   .faq-q { font-size: .92rem; }
   .a11y-panel { width: calc(100% - 40px); right: 20px; }
   #a11yFab { bottom: 70px; }
+}
+
+/* Apply page responsive */
+@media (max-width:768px){
+  .apply-actions { flex-direction: column; }
+  .apply-actions button { min-width: 100%; }
+  .confirmation-actions { flex-direction: column; }
+  .confirmation-actions button { min-width: 100%; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .apply-page, .confirmation-page { padding: 0 14px; }
 }

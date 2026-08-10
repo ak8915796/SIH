@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for Job - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="navbar"></div>
+
+<div id="applyPage" class="apply-page">
+  <h1 class="page-title" data-i18n="apply.title">Apply for Job</h1>
+
+  <!-- Job summary -->
+  <div id="jobSummary" class="apply-job-summary"></div>
+
+  <!-- Profile completion indicator -->
+  <div id="profileCompletion" class="profile-completion">
+    <span id="completionLabel">Profile is 0% complete</span>
+    <div class="progress-track"><div id="completionBar" class="progress-fill" style="width:0%"></div></div>
+    <p id="completionHint" class="completion-hint"></p>
+  </div>
+
+  <form id="applyForm" class="form apply-form" novalidate>
+    <!-- 1. Personal Details (auto-filled) -->
+    <h3 data-i18n="apply.personal">1. Personal Details (Auto-filled)</h3>
+    <p class="section-note" data-i18n="apply.personalNote">These details are taken from your profile. Update on your profile page if needed.</p>
+    <label data-i18n="apply.name">Full Name</label>
+    <input id="name" readonly>
+    <label data-i18n="apply.mobile">Mobile Number</label>
+    <input id="mobile" readonly>
+    <label data-i18n="apply.email">Email Address</label>
+    <input id="email" readonly>
+    <label data-i18n="apply.location">Current Location</label>
+    <input id="location" readonly>
+    <p class="edit-link"><a href="profile.html" data-i18n="apply.editProfile">Edit in profile</a></p>
+
+    <!-- 2. Job-Specific Information -->
+    <h3 data-i18n="apply.jobSpecific">2. Job-Specific Information</h3>
+    <label data-i18n="apply.interest">Why are you interested in this job? *</label>
+    <textarea id="interest" placeholder="Short statement..."></textarea>
+    <label data-i18n="apply.relevantSkills">Relevant Skills</label>
+    <input id="skills" placeholder="e.g. Java, Python, Communication">
+    <label data-i18n="apply.experience">Total Experience</label>
+    <select id="experience">
+      <option value="">Select</option>
+      <option value="Fresher">Fresher</option>
+      <option value="1-2 years">1-2 years</option>
+      <option value="3-5 years">3-5 years</option>
+      <option value="6-9 years">6-9 years</option>
+      <option value="10+ years">10+ years</option>
+    </select>
+    <label data-i18n="apply.notice">Notice Period / Joining Availability</label>
+    <select id="notice">
+      <option value="">Select</option>
+      <option value="Immediate">Immediate</option>
+      <option value="15 days">15 days</option>
+      <option value="30 days">30 days</option>
+      <option value="60 days">60 days</option>
+      <option value="90 days">90 days</option>
+    </select>
+    <label data-i18n="apply.expectedSalary">Expected Salary (Optional)</label>
+    <input id="expectedSalary" placeholder="e.g. ₹6 LPA">
+    <label data-i18n="apply.interviewLang">Preferred Interview Language</label>
+    <select id="interviewLang">
+      <option value="">Select</option>
+      <option value="English">English</option>
+      <option value="Hindi">Hindi</option>
+      <option value="Tamil">Tamil</option>
+      <option value="Telugu">Telugu</option>
+      <option value="Bengali">Bengali</option>
+      <option value="Marathi">Marathi</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <!-- 3. Education -->
+    <h3 data-i18n="apply.education">3. Education</h3>
+    <label data-i18n="apply.qualification">Highest Qualification</label>
+    <input id="qualification" placeholder="e.g. B.Tech, B.Com, 12th">
+    <label data-i18n="apply.college">College/University</label>
+    <input id="college" placeholder="College / University">
+    <label data-i18n="apply.gradYear">Graduation Year</label>
+    <input id="graduationYear" type="number" placeholder="e.g. 2022" min="1960" max="2030">
+
+    <!-- 4. Work Experience (If Applicable) -->
+    <h3 data-i18n="apply.work">4. Work Experience (If Applicable)</h3>
+    <label data-i18n="apply.workCompany">Current/Previous Company</label>
+    <input id="workCompany" placeholder="Company">
+    <label data-i18n="apply.workRole">Job Role</label>
+    <input id="workRole" placeholder="Job Role">
+    <label data-i18n="apply.workDuration">Duration</label>
+    <input id="workDuration" placeholder="e.g. 2 years">
+    <label data-i18n="apply.workResp">Key Responsibilities</label>
+    <textarea id="workResponsibilities" placeholder="Key responsibilities"></textarea>
+
+    <!-- 5. Resume & Documents -->
+    <h3 data-i18n="apply.resume">5. Resume &amp; Documents</h3>
+    <label data-i18n="apply.resumeFile">Resume (Required)</label>
+    <input id="resume" type="file" accept=".pdf,.doc,.docx">
+    <p id="resumeStatus" class="file-status"></p>
+    <label data-i18n="apply.coverLetter">Cover Letter (Optional)</label>
+    <textarea id="coverLetter" placeholder="Cover letter..."></textarea>
+    <label data-i18n="apply.portfolio">Portfolio/GitHub/LinkedIn (Optional)</label>
+    <input id="portfolio" placeholder="https://...">
+    <label data-i18n="apply.certificates">Certificates (Optional)</label>
+    <input id="certificates" type="file" accept=".pdf,.doc,.docx" multiple>
+
+    <!-- 6. Eligibility Questions -->
+    <h3 data-i18n="apply.eligibility">6. Eligibility Questions</h3>
+    <div class="elig-row">
+      <label data-i18n="apply.legal">Are you legally eligible to work? *</label>
+      <select id="legallyEligible"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select>
+    </div>
+    <div class="elig-row">
+      <label data-i18n="apply.relocate">Are you willing to relocate? *</label>
+      <select id="relocate"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select>
+    </div>
+    <div class="elig-row">
+      <label data-i18n="apply.reqExp">Do you have the required experience? *</label>
+      <select id="requiredExperience"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select>
+    </div>
+    <div class="elig-row">
+      <label data-i18n="apply.shift">Are you comfortable with shift work? *</label>
+      <select id="shiftWork"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select>
+    </div>
+    <div class="elig-row">
+      <label data-i18n="apply.certNeed">Do you have the required certifications? *</label>
+      <select id="certificationsNeed"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select>
+    </div>
+
+    <!-- 7. Additional Questions (Employer-Defined) -->
+    <h3 data-i18n="apply.additional">7. Additional Questions (Employer-Defined)</h3>
+    <div id="additionalQuestions"></div>
+
+    <!-- 8. Declaration -->
+    <h3 data-i18n="apply.declaration">8. Declaration</h3>
+    <label class="checkbox-label"><input type="checkbox" id="declAccurate"> <span data-i18n="apply.declAccurate">I confirm that the information provided is accurate.</span></label>
+    <label class="checkbox-label"><input type="checkbox" id="declAgreeContact"> <span data-i18n="apply.declContact">I agree to the employer contacting me.</span></label>
+
+    <!-- 9. Buttons -->
+    <div class="apply-actions">
+      <button type="button" class="draft-btn" onclick="saveDraft()" data-i18n="apply.saveDraft">Save as Draft</button>
+      <button type="button" class="apply-btn" onclick="submitApplication()" data-i18n="apply.submit">Submit Application</button>
+      <button type="button" class="btn-secondary" onclick="cancelApply()" data-i18n="apply.cancel">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Confirmation view -->
+<div id="confirmationPage" class="confirmation-page" style="display:none;">
+  <div class="confirmation-card">
+    <div class="confirmation-icon">✅</div>
+    <h2 data-i18n="confirm.title">Application Submitted!</h2>
+    <p data-i18n="confirm.sub">Your application has been received successfully.</p>
+    <div class="confirmation-details">
+      <p><b data-i18n="confirm.appId">Application ID:</b> <span id="confAppId"></span></p>
+      <p><b data-i18n="confirm.jobRef">Job:</b> <span id="confJob"></span></p>
+      <p><b data-i18n="confirm.status">Status:</b> <span id="confStatus" class="status">Submitted</span></p>
+    </div>
+    <div class="confirmation-actions">
+      <button class="apply-btn" onclick="location.href='application.html'" data-i18n="confirm.viewApps">View My Applications</button>
+      <button class="btn-secondary" onclick="location.href='jobs.html'" data-i18n="confirm.browse">Browse More Jobs</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="apply.js"></script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .notif-list { max-width:720px; margin:20px auto; padding:0 20px; }
+  .notif-item { background:#fff; border-radius:12px; padding:16px 18px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.08); display:flex; gap:14px; align-items:flex-start; border-left:4px solid var(--primary); }
+  .notif-item.unread { border-left-color:var(--accent); background:#fffdf5; }
+  .notif-icon { font-size:1.4rem; }
+  .notif-body { flex:1; }
+  .notif-body h4 { margin-bottom:4px; }
+  .notif-body p { color:#666; font-size:.9rem; }
+  .notif-time { color:#aaa; font-size:.78rem; margin-top:4px; display:block; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">🔔 Notifications</h1>
+<div id="notifList" class="notif-list"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var user = getCurrentUser();
+  var c = document.getElementById('notifList');
+  if (!isLoggedIn() || !user) { c.innerHTML = '<p class="empty">Please login to view notifications.</p>'; return; }
+
+  if (!getNotifications().length) {
+    // seed a welcome notification
+    addNotification(user.email, 'Welcome to Udyog Saarthi!', 'Explore verified jobs, learn new skills and track your applications.', 'success');
+  }
+
+  var list = getNotifications().filter(function (n) { return n.email === user.email; });
+  markNotificationsRead(user.email);
+
+  if (list.length === 0) {
+    c.innerHTML = '<p class="empty">No notifications yet.</p>';
+    return;
+  }
+  var icons = { info:'ℹ️', success:'✅', warning:'⚠️', error:'❌', job:'💼', message:'✉️' };
+  c.innerHTML = list.map(function (n) {
+    var unread = n.read ? '' : 'unread';
+    var icon = icons[n.type] || icons.info;
+    return '<div class="notif-item ' + unread + '">' +
+      '<span class="notif-icon">' + icon + '</span>' +
+      '<div class="notif-body">' +
+        '<h4>' + n.title + '</h4>' +
+        '<p>' + n.body + '</p>' +
+        '<span class="notif-time">' + new Date(n.time).toLocaleString() + '</span>' +
+      '</div></div>';
+  }).join('');
+})();
+</script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

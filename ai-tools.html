@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Tools - Udyog Saarthi</title>
+<meta name="description" content="AI Resume Analyzer, Skill Gap Analysis, Career Suggestions, Interview Questions, Resume Builder and AI Chatbot for guidance.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .ai-wrap { max-width:1000px; margin:0 auto; padding:0 20px 40px; }
+  .ai-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; }
+  .ai-tab { padding:10px 16px; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:24px; cursor:pointer; font-weight:bold; font-size:.9rem; }
+  .ai-tab.active { background:var(--primary); color:#fff; }
+  .ai-tool { display:none; }
+  .ai-tool.active { display:block; }
+  .ai-card { background:#fff; border-radius:14px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,.08); margin-bottom:18px; }
+  body.dark .ai-card { background:#1c1c1c; color:#fff; }
+  .score-ring { width:140px; height:140px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:bold; }
+  .chat-box { background:#f8fafc; border-radius:12px; padding:16px; min-height:260px; max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  body.dark .chat-box { background:#111; }
+  .cb-msg { max-width:80%; padding:10px 14px; border-radius:14px; font-size:.9rem; }
+  .cb-msg.user { background:var(--primary); color:#fff; align-self:flex-end; }
+  .cb-msg.bot { background:#e2e8f0; color:#222; align-self:flex-start; }
+  body.dark .cb-msg.bot { background:#2a2a2a; color:#eee; }
+  .resume-preview { white-space:pre-wrap; font-size:.9rem; line-height:1.6; background:#f8fafc; padding:20px; border-radius:10px; }
+  body.dark .resume-preview { background:#111; color:#ddd; }
+  .skill-list { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .skill-tag2 { padding:6px 12px; border-radius:20px; font-size:.82rem; }
+  .skill-tag2.ok { background:#d1fae5; color:#065f46; }
+  .skill-tag2.miss { background:#fee2e2; color:#991b1b; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">🤖 AI Career Tools</h1>
+
+<div class="ai-wrap">
+  <div class="ai-tabs">
+    <button class="ai-tab active" onclick="showAITab('resume')">📄 Resume Analyzer</button>
+    <button class="ai-tab" onclick="showAITab('skillgap')">🎯 Skill Gap</button>
+    <button class="ai-tab" onclick="showAITab('career')">🧭 Career Suggestions</button>
+    <button class="ai-tab" onclick="showAITab('interview')">🎤 Interview Prep</button>
+    <button class="ai-tab" onclick="showAITab('builder')">🛠️ Resume Builder</button>
+    <button class="ai-tab" onclick="showAITab('chatbot')">💬 AI Chatbot</button>
+  </div>
+
+  <!-- Resume Analyzer -->
+  <div class="ai-tool active" id="tool-resume">
+    <div class="ai-card" style="text-align:center;">
+      <h3>AI Resume Analyzer</h3>
+      <p style="color:#888;">Analyzes your profile completeness and suggests improvements.</p>
+      <div class="score-ring" id="resumeScore" style="background:#e2e8f0;color:#0d6efd;">--</div>
+      <p style="margin-top:10px;">Resume Score</p>
+      <button class="apply-btn" onclick="runResumeAnalyzer()">Analyze My Resume</button>
+    </div>
+    <div class="ai-card" id="resumeChecks"></div>
+  </div>
+
+  <!-- Skill Gap -->
+  <div class="ai-tool" id="tool-skillgap">
+    <div class="ai-card">
+      <h3>AI Skill Gap Analysis</h3>
+      <p style="color:#888;">Compare your skills against a target role.</p>
+      <label>Target Role</label>
+      <select id="sgRole" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;">
+        <option value="developer">Developer</option>
+        <option value="data">Data Analyst</option>
+        <option value="marketing">Marketing</option>
+        <option value="finance">Finance</option>
+        <option value="sales">Sales</option>
+      </select>
+      <button class="apply-btn" style="margin-top:10px;" onclick="runSkillGap()">Analyze Skill Gap</button>
+      <div id="sgResult" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Career Suggestions -->
+  <div class="ai-tool" id="tool-career">
+    <div class="ai-card">
+      <h3>AI Career Suggestions</h3>
+      <p style="color:#888;">Personalized career paths based on your education and skills.</p>
+      <button class="apply-btn" onclick="runCareerSuggest()">Get Suggestions</button>
+      <div id="careerResult" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Interview Prep -->
+  <div class="ai-tool" id="tool-interview">
+    <div class="ai-card">
+      <h3>AI Interview Questions</h3>
+      <p style="color:#888;">Practice role-specific interview questions.</p>
+      <label>Select Role</label>
+      <select id="ivRole" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;">
+        <option value="developer">Developer</option>
+        <option value="data">Data Analyst</option>
+        <option value="marketing">Marketing</option>
+        <option value="finance">Finance</option>
+        <option value="default">General</option>
+      </select>
+      <button class="apply-btn" style="margin-top:10px;" onclick="runInterviewPrep()">Generate Questions</button>
+      <div id="ivResult" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Resume Builder -->
+  <div class="ai-tool" id="tool-builder">
+    <div class="ai-card">
+      <h3>AI Resume Builder</h3>
+      <p style="color:#888;">Generates a formatted resume from your profile.</p>
+      <button class="apply-btn" onclick="buildResume()">Generate Resume</button>
+      <button class="view-btn" onclick="downloadResume()">⬇ Download</button>
+      <div class="resume-preview" id="resumePreview" style="margin-top:16px;">Your generated resume will appear here.</div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <div class="ai-tool" id="tool-chatbot">
+    <div class="ai-card">
+      <h3>💬 AI Career Assistant</h3>
+      <p style="color:#888;">Ask "Saarthi" about jobs, resumes, skills, interviews and more.</p>
+      <div class="chat-box" id="chatBox">
+        <div class="cb-msg bot">Hello! I'm Saarthi, your career assistant. Ask me about jobs, resumes, skills, interviews or government schemes.</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input id="chatInput" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:6px;" placeholder="Type your question..." onkeydown="if(event.key==='Enter')askChatbot()">
+        <button class="apply-btn" onclick="askChatbot()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="profile.js"></script>
+<script>
+function showAITab(name) {
+  document.querySelectorAll('.ai-tab').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('onclick').indexOf("'" + name + "'") !== -1);
+  });
+  ['resume','skillgap','career','interview','builder','chatbot'].forEach(function (t) {
+    var el = document.getElementById('tool-' + t);
+    if (el) el.classList.toggle('active', t === name);
+  });
+}
+
+function runResumeAnalyzer() {
+  var r = analyzeResume();
+  var ring = document.getElementById('resumeScore');
+  var color = r.score >= 75 ? '#198754' : r.score >= 50 ? '#f59e0b' : '#dc3545';
+  ring.style.background = '#e8f5e9';
+  ring.style.color = color;
+  ring.textContent = r.score + '%';
+  var c = document.getElementById('resumeChecks');
+  c.innerHTML = '<h3>Checklist</h3>' + r.checks.map(function (ch) {
+    return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;">' +
+      '<span>' + (ch.ok ? '✅' : '❌') + ' ' + ch.label + '</span></div>';
+  }).join('') +
+  '<p style="margin-top:12px;color:#888;">' +
+  (r.score >= 75 ? 'Great resume! Employers will find you competitive.' :
+   r.score >= 50 ? 'Decent resume. Complete the missing sections to improve.' :
+   'Your resume needs significant improvement. Complete your profile.') + '</p>';
+}
+
+function runSkillGap() {
+  var role = document.getElementById('sgRole').value;
+  var r = skillGapAnalysis(role);
+  var h = '<h3>Skill Match: ' + r.matchPct + '%</h3>' +
+    '<div class="score-ring" style="background:#e2e8f0;color:#0d6efd;width:100px;height:100px;font-size:1.4rem;">' + r.matchPct + '%</div>' +
+    '<h4 style="margin-top:14px;">Skills You Have</h4><div class="skill-list">' +
+    (r.present.length ? r.present.map(function (s) { return '<span class="skill-tag2 ok">✓ ' + s + '</span>'; }).join('') : '<p class="empty">None</p>') +
+    '</div><h4>Skills to Develop</h4><div class="skill-list">' +
+    (r.missing.length ? r.missing.map(function (s) { return '<span class="skill-tag2 miss">✗ ' + s + '</span>'; }).join('') : '<p class="empty">Great, you have all skills!</p>') +
+    '</div>';
+  document.getElementById('sgResult').innerHTML = h;
+}
+
+function runCareerSuggest() {
+  var s = careerSuggestions();
+  var h = s.map(function (x) {
+    return '<div style="display:flex;gap:12px;padding:14px;border:1px solid #eee;border-radius:10px;margin-bottom:10px;">' +
+      '<span style="font-size:2rem;">🧭</span>' +
+      '<div><h4 style="margin:0 0 4px;">' + x.role + '</h4><p style="color:#888;margin:0;">' + x.why + '</p></div></div>';
+  }).join('');
+  document.getElementById('careerResult').innerHTML = '<h3>Recommended Career Paths</h3>' + h;
+}
+
+function runInterviewPrep() {
+  var role = document.getElementById('ivRole').value;
+  var qs = interviewQuestions(role);
+  var h = qs.map(function (q, i) {
+    return '<div style="padding:12px;border:1px solid #eee;border-radius:8px;margin-bottom:8px;">' +
+      '<b>Q' + (i + 1) + ':</b> ' + q + '</div>';
+  }).join('');
+  document.getElementById('ivResult').innerHTML = '<h3>Practice Questions</h3>' + h;
+}
+
+var generatedResume = '';
+function buildResume() {
+  var p = getUserProfile();
+  var lines = [];
+  lines.push((p.name || 'Your Name').toUpperCase());
+  lines.push('Email: ' + (p.email || '—') + ' | Mobile: ' + (p.mobile || '—'));
+  lines.push('Location: ' + [p.city, p.state, p.country].filter(Boolean).join(', '));
+  lines.push('');
+  lines.push('SUMMARY');
+  lines.push('Motivated and skilled professional seeking to contribute to a dynamic organization. ' +
+    (p.skills ? 'Core skills include ' + p.skills + '.' : ''));
+  lines.push('');
+  lines.push('SKILLS');
+  lines.push(p.skills || '—');
+  lines.push('');
+  lines.push('EDUCATION');
+  if (p.education && p.education.qualification) {
+    lines.push(p.education.qualification + (p.education.college ? ' - ' + p.education.college : '') +
+      (p.education.graduationYear ? ' (' + p.education.graduationYear + ')' : ''));
+  } else {
+    lines.push('—');
+  }
+  lines.push('');
+  lines.push('WORK EXPERIENCE');
+  if (p.work && p.work.company) {
+    lines.push((p.work.role || 'Role') + ' at ' + p.work.company + (p.work.duration ? ' (' + p.work.duration + ')' : ''));
+    if (p.work.responsibilities) lines.push('- ' + p.work.responsibilities);
+  } else {
+    lines.push('—');
+  }
+  generatedResume = lines.join('\n');
+  document.getElementById('resumePreview').textContent = generatedResume;
+}
+function downloadResume() {
+  if (!generatedResume) buildResume();
+  var blob = new Blob([generatedResume], { type: 'text/plain' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'My-Resume.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function askChatbot() {
+  var input = document.getElementById('chatInput');
+  var q = input.value.trim();
+  if (!q) return;
+  var box = document.getElementById('chatBox');
+  box.innerHTML += '<div class="cb-msg user">' + q + '</div>';
+  var ans = aiChatbot(q);
+  setTimeout(function () {
+    box.innerHTML += '<div class="cb-msg bot">' + ans + '</div>';
+    box.scrollTop = box.scrollHeight;
+  }, 400);
+  input.value = '';
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

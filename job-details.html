@@ -14,6 +14,8 @@
 
 <div id="details" class="job-details"></div>
 
+<div id="similarSection" style="max-width:1000px;margin:0 auto;padding:0 20px 30px;"></div>
+
 <footer>
   <p>&copy; 2026 Udyog Saarthi</p>
 </footer>
@@ -22,7 +24,9 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -32,21 +36,69 @@
   var d = document.getElementById('details');
 
   if (job) {
+    recordJobView(job.id);
     d.innerHTML =
       '<h2>' + job.title + '</h2>' +
       '<p class="company"><b>' + job.company + '</b></p>' +
       '<p><b>Location:</b> ' + job.location + '</p>' +
       '<p><b>Salary:</b> ' + job.salary + '</p>' +
       '<p><b>Type:</b> ' + (job.type || 'Full-time') + '</p>' +
+      '<p><b>Category:</b> ' + (job.category || 'General') + '</p>' +
+      '<p><b>Qualification:</b> ' + (job.degree || 'Any') + '</p>' +
       '<p class="desc">' + job.description + '</p>' +
       '<div class="btn-group">' +
       '<button class="apply-btn" onclick="applyJob(\'' + job.id + '\')">Apply Now</button>' +
       '<button class="save-btn" onclick="saveJob(\'' + job.id + '\')">Save Job</button>' +
+      '<button class="btn-secondary" onclick="addToCompareUI(\'' + job.id + '\')">⚖️ Compare</button>' +
+      '</div>' +
+      '<div class="btn-group">' +
+      '<button class="btn-secondary" onclick="shareJob(\'' + job.id + '\')">📤 Share</button>' +
+      '<button class="delete-btn" onclick="reportFakeJobPrompt(\'' + job.id + '\')">🚩 Report Fake</button>' +
       '</div>';
+    renderSimilarJobs(job.id);
   } else {
     d.innerHTML = '<h3>Job not found. <a href="jobs.html">Browse jobs</a></h3>';
   }
 })();
+
+function renderSimilarJobs(jobId) {
+  var similar = getSimilarJobs(jobId, 3);
+  var c = document.getElementById('similarSection');
+  if (!c || similar.length === 0) return;
+  c.innerHTML =
+    '<h2 style="color:#0d6efd;text-align:center;margin:10px 0 16px;">🔁 Similar Jobs</h2>' +
+    '<div class="jobs">' + similar.map(function (j) {
+      return '<div class="job">' +
+        '<h3>' + j.title + '</h3>' +
+        '<p><b>' + j.company + '</b></p>' +
+        '<p>' + j.location + ' • ' + j.salary + '</p>' +
+        '<span class="cat-badge">' + (j.category || 'General') + '</span>' +
+        '<div class="btn-group">' +
+          '<button class="view-btn" onclick="openJobRel(\'' + j.id + '\')">View</button>' +
+          '<button class="save-btn" onclick="saveJob(\'' + j.id + '\')">Save</button>' +
+        '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+}
+
+function openJobRel(id) {
+  location.href = 'job-details.html?job=' + id;
+}
+
+function addToCompareUI(id) {
+  var res = addToCompare(id);
+  if (res === 'already') { alert('Job already in compare list.'); return; }
+  if (res === 'max') { alert('Compare list is full (max 4).'); return; }
+  alert('Added to compare list.');
+}
+
+function reportFakeJobPrompt(id) {
+  var reason = prompt('Why are you reporting this job? (e.g. Fake posting, False salary, Scam)');
+  if (reason === null || !reason.trim()) return;
+  reportJob(id, 'Fake', reason.trim());
+  if (window.DB) window.DB.logActivity({ email: window.DB.currentEmail(), type: 'report', detail: 'Reported job: ' + id });
+  alert('Report submitted. Thank you for helping keep Udyog Saarthi safe!');
+}
 
 function saveJob(id) {
   var job = getJobs().find(function (j) { return String(j.id) === String(id); });
@@ -58,6 +110,7 @@ function saveJob(id) {
   }
   saved.push(job);
   saveSavedJobs(saved);
+  if (window.DB) window.DB.logActivity({ email: window.DB.currentEmail(), type: 'save', detail: 'Saved job: ' + job.title });
   alert('Job saved successfully!');
 }
 
@@ -70,21 +123,12 @@ function applyJob(id) {
   var job = getJobs().find(function (j) { return String(j.id) === String(id); });
   if (!job) return;
   var apps = getApplications();
-  if (apps.some(function (a) { return String(a.id) === String(id); })) {
+  if (apps.some(function (a) { return String(a.jobId) === String(id) || String(a.id) === String(id); })) {
     alert('You have already applied to this job.');
     return;
   }
-  var user = getCurrentUser();
-  apps.push({
-    id: job.id,
-    title: job.title,
-    company: job.company,
-    applicant: user ? user.name : 'Unknown',
-    date: new Date().toLocaleDateString(),
-    status: 'Applied'
-  });
-  saveApplications(apps);
-  alert('Application submitted successfully!');
+  // Redirect to the smart apply form with profile auto-fill
+  location.href = 'apply.html?job=' + id;
 }
 </script>
 <script src="sw-register.js"></script>

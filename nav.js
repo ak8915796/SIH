@@ -3,6 +3,8 @@
     { href: 'index.html', label: 'nav.home' },
     { href: 'jobs.html', label: 'nav.jobs' },
     { href: 'learn.html', label: 'nav.learn' },
+    { href: 'ai-tools.html', label: 'nav.ai' },
+    { href: 'government.html', label: 'nav.government' },
     { href: 'about.html', label: 'nav.about' },
     { href: 'contact.html', label: 'nav.contact' }
   ];
@@ -24,15 +26,18 @@ try { user = JSON.parse(localStorage.getItem('currentUser') || 'null'); } catch 
     });
 
     if (loggedIn && user) {
-      if (user.role === 'employer') {
+if (user.role === 'employer') {
         links += '<a href="employer-dashboard.html">' + tr('nav.dashboard') + '</a>';
       } else if (user.role === 'admin') {
         links += '<a href="admin-dashboard.html">' + tr('nav.dashboard') + '</a>';
+        links += '<a href="database.html">🗄️ Database</a>';
       } else {
         links += '<a href="profile.html">' + tr('nav.profile') + '</a>';
         links += '<a href="saved-jobs.html">' + tr('nav.saved') + '</a>';
         links += '<a href="application.html">' + tr('nav.applications') + '</a>';
+        links += '<a href="account-security.html">🔐 ' + tr('nav.security') + '</a>';
       }
+      links += notificationBell(user);
       links += '<a href="#" onclick="logoutNav();return false;">' + tr('nav.logout') + '</a>';
     } else {
       links += '<a href="login.html">' + tr('nav.login') + '</a>';
@@ -75,7 +80,21 @@ document.addEventListener('langChanged', function () {
   });
 })();
 
+function notificationBell(user) {
+  var count = 0;
+  try { count = getUnreadNotifications(user.email).length; } catch (e) {}
+  var badge = count > 0 ? '<span class="notif-badge">' + count + '</span>' : '';
+  return '<a href="notifications.html" class="notif-bell" title="Notifications">🔔' + badge + '</a>';
+}
+
 function logoutNav() {
+  if (window.DB) {
+    const u = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (u) {
+      window.DB.logSession({ email: u.email, name: u.name, role: u.role, type: 'logout' });
+      window.DB.logActivity({ email: u.email, name: u.name, role: u.role, type: 'logout', detail: 'User logged out' });
+    }
+  }
   localStorage.removeItem('loggedIn');
   localStorage.removeItem('currentUser');
   location.href = 'index.html';

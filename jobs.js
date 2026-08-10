@@ -58,19 +58,95 @@ function render(list) {
       '<h3>' + j.title + '</h3>' +
       '<p><b>' + j.company + '</b></p>' +
       '<p>' + j.location + ' • ' + j.salary + '</p>' +
-'<span class="cat-badge">' + trCat(j.category || 'General') + '</span>' +
+      '<span class="cat-badge">' + trCat(j.category || 'General') + '</span>' +
       '<p class="type">' + (j.type || 'Full-time') + '</p>' +
       '<div class="btn-group">' +
-      '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View Details</button>' +
+      '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View</button>' +
       '<button class="save-btn" onclick="saveJob(\'' + j.id + '\')">Save</button>' +
+      '<button class="view-btn btn-secondary" onclick="addToCompareUI(\'' + j.id + '\')">⚖️</button>' +
       '</div>';
     c.appendChild(card);
   });
 }
 
+function addToCompareUI(id) {
+  const res = addToCompare(id);
+  if (res === 'already') { alert('Job already in compare list.'); return; }
+  if (res === 'max') { alert('Compare list is full (max 4).'); return; }
+  updateCompareCount();
+  alert('Added to compare list.');
+}
+
+function updateCompareCount() {
+  const el = document.getElementById('compareCount');
+  if (el) el.textContent = getCompareList().length;
+}
+
+/* ---- Advanced filters ---- */
+function toggleAdvancedFilters() {
+  const el = document.getElementById('advancedFilters');
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function applyAdvancedFilters() {
+  const fields = {
+    location: getVal('afLocation'),
+    minSalary: getVal('afMinSalary'),
+    maxSalary: getVal('afMaxSalary'),
+    skills: getVal('afSkills'),
+    workMode: getVal('afWorkMode'),
+    jobType: getVal('afJobType')
+  };
+  const filtered = buildAdvancedFilterQuery(fields);
+  render(filtered);
+}
+
+function clearAdvancedFilters() {
+  ['afLocation','afMinSalary','afMaxSalary','afSkills','afWorkMode','afJobType'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  applyFilterAndSearch();
+}
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+/* ---- AI recommendations on jobs page ---- */
+function renderAIRecommendations() {
+  const c = document.getElementById('recsContainer');
+  if (!c) return;
+  const recs = getAIRecommendations(3);
+  if (recs.length === 0) { c.innerHTML = ''; return; }
+  c.innerHTML =
+    '<h2 style="color:#0d6efd;text-align:center;margin:20px 0 6px;">✨ Recommended for You</h2>' +
+    '<p style="text-align:center;color:#6b7280;font-size:.9rem;margin-bottom:14px;">Based on your profile skills, education & location</p>' +
+    '<div class="jobs">' + recs.map(function (j) {
+      return '<div class="job">' +
+        '<h3>' + j.title + '</h3>' +
+        '<p><b>' + j.company + '</b></p>' +
+        '<p>' + j.location + ' • ' + j.salary + '</p>' +
+        '<span class="cat-badge">' + trCat(j.category || 'General') + '</span>' +
+        '<div class="btn-group">' +
+          '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View</button>' +
+          '<button class="apply-btn" onclick="applyFromList(\'' + j.id + '\')">Apply</button>' +
+        '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+}
+
+function applyFromList(id) {
+  if (!isLoggedIn()) { alert('Please login to apply.'); location.href = 'login.html'; return; }
+  location.href = 'apply.html?job=' + id;
+}
+
 document.addEventListener('langChanged', function () {
   renderFilters();
   applyFilterAndSearch();
+  renderAIRecommendations();
+  updateCompareCount();
 });
 
 function openJob(id) {
@@ -117,6 +193,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     if (full) currentCategory = full;
   }
-  renderFilters();
+renderFilters();
   applyFilterAndSearch();
+  renderAIRecommendations();
+  updateCompareCount();
 });

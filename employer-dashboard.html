@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Employer Dashboard - Udyog Saarthi</title>
+<meta name="description" content="Post jobs, manage applicants, schedule interviews and chat with candidates on Udyog Saarthi.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="darkmode.css">
 <link rel="stylesheet" href="responsive.css">
@@ -15,30 +16,186 @@
 
 <h1 class="page-title">Employer Dashboard</h1>
 
-<div class="form">
-<h3>Post a New Job</h3>
-<label>Job Title *</label>
-<input id="title" placeholder="Job Title">
-<label>Company Name *</label>
-<input id="company" placeholder="Company Name">
-<label>Location</label>
-<input id="location" placeholder="Location">
-<label>Salary</label>
-<input id="salary" placeholder="e.g. ₹8 LPA">
-<label>Job Type</label>
-<select id="type">
-  <option value="Full-time">Full-time</option>
-  <option value="Part-time">Part-time</option>
-  <option value="Internship">Internship</option>
-  <option value="Contract">Contract</option>
-</select>
-<label>Job Description</label>
-<textarea id="description" placeholder="Job Description"></textarea>
-<button onclick="addJob()">Post Job</button>
+<!-- Analytics -->
+<section class="dashboard" id="analyticsStats">
+  <div class="stat-card"><h3>Total Jobs</h3><p id="eTotalJobs">0</p></div>
+  <div class="stat-card"><h3>Total Applicants</h3><p id="eTotalApps">0</p></div>
+  <div class="stat-card"><h3>Shortlisted</h3><p id="eShortlisted">0</p></div>
+  <div class="stat-card"><h3>Interviews</h3><p id="eInterviews">0</p></div>
+  <div class="stat-card"><h3>Offers</h3><p id="eOffers">0</p></div>
+</section>
+
+<!-- Verification status -->
+<div id="verifyBanner" class="verify-banner" style="display:none;max-width:900px;margin:16px auto;padding:14px 18px;border-radius:10px;background:#fff8e1;border:1px solid #f0c36d;color:#7a5c00;">
+  <strong>⚠️ Your employer account is not verified.</strong>
+  <button class="apply-btn" style="margin-left:10px;" onclick="verifyEmployerAccount()">Verify Now (Simulated)</button>
 </div>
 
-<h3 class="page-title">Posted Jobs</h3>
+<!-- Company Profile -->
+<section class="section-block" style="max-width:900px;margin:0 auto;">
+  <h2 class="section-title">🏢 Company Profile</h2>
+  <div class="form">
+    <label>Company Name</label>
+    <input id="coName" placeholder="Company Name">
+    <label>Industry</label>
+    <input id="coIndustry" placeholder="e.g. IT, Finance, Healthcare">
+    <label>Company Size</label>
+    <select id="coSize">
+      <option value="">Select size</option>
+      <option value="1-10">1-10</option>
+      <option value="11-50">11-50</option>
+      <option value="51-200">51-200</option>
+      <option value="201-1000">201-1000</option>
+      <option value="1000+">1000+</option>
+    </select>
+    <label>Location</label>
+    <input id="coLocation" placeholder="Headquarters location">
+    <label>Website</label>
+    <input id="coWebsite" placeholder="https://...">
+    <label>About Company</label>
+    <textarea id="coAbout" placeholder="Tell job seekers about your company"></textarea>
+    <button onclick="saveCompanyProfile()">Save Company Profile</button>
+    <span id="coStatus" style="margin-left:10px;color:#198754;"></span>
+  </div>
+</section>
+
+<!-- Post a Job -->
+<section class="section-block" style="max-width:900px;margin:0 auto;">
+  <h2 class="section-title">📝 Post a New Job</h2>
+  <div class="form">
+    <label>Job Title *</label>
+    <input id="title" placeholder="Job Title">
+    <label>Company Name *</label>
+    <input id="company" placeholder="Company Name">
+    <label>Location</label>
+    <input id="location" placeholder="Location">
+    <label>Salary</label>
+    <input id="salary" placeholder="e.g. ₹8 LPA">
+    <label>Job Type</label>
+    <select id="type">
+      <option value="Full-time">Full-time</option>
+      <option value="Part-time">Part-time</option>
+      <option value="Internship">Internship</option>
+      <option value="Contract">Contract</option>
+      <option value="Remote">Remote</option>
+    </select>
+    <label>Category</label>
+    <select id="category">
+      <option value="IT & Engineering">IT & Engineering</option>
+      <option value="Finance & Commerce">Finance & Commerce</option>
+      <option value="Management">Management</option>
+      <option value="Healthcare">Healthcare</option>
+      <option value="Education & Teaching">Education & Teaching</option>
+      <option value="Retail & Sales">Retail & Sales</option>
+      <option value="Hospitality & Food">Hospitality & Food</option>
+      <option value="Skilled Workers">Skilled Workers</option>
+      <option value="General">General</option>
+    </select>
+    <label>Job Description</label>
+    <textarea id="description" placeholder="Job Description"></textarea>
+    <button onclick="addJob()">Post Job</button>
+  </div>
+</section>
+
+<!-- Bulk Job Posting -->
+<section class="section-block" style="max-width:900px;margin:0 auto;">
+  <h2 class="section-title">📦 Bulk Job Posting</h2>
+  <p class="section-sub">Paste one job per line as: <b>Title | Company | Location | Salary | Type | Category</b></p>
+  <div class="form">
+    <textarea id="bulkText" rows="6" placeholder="Software Engineer | Acme Corp | Bengaluru | ₹12 LPA | Full-time | IT & Engineering&#10;Accountant | FinCorp | Mumbai | ₹6 LPA | Full-time | Finance & Commerce"></textarea>
+    <button onclick="bulkPostJobs()">Bulk Post Jobs</button>
+    <span id="bulkStatus"></span>
+  </div>
+</section>
+
+<h2 class="page-title">Posted Jobs</h2>
 <div id="jobList" class="jobs"></div>
+
+<h2 class="page-title" data-i18n="reject.applications">Applications Received</h2>
+<div id="appList" class="jobs"></div>
+
+<!-- Application Details Modal -->
+<div id="appDetailModal" class="modal-overlay">
+  <div class="modal modal-xl" role="dialog" aria-modal="true" aria-labelledby="appDetailTitle">
+    <div class="modal-head">
+      <h3 id="appDetailTitle" data-i18n="apply.details">Application Details</h3>
+      <button class="modal-close" onclick="closeAppDetails()" aria-label="Close">&times;</button>
+    </div>
+    <div id="appDetailBody" class="app-detail-body"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeAppDetails()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div id="rejectModal" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+    <div class="modal-head">
+      <h3 id="rejectTitle" data-i18n="reject.title">Reject Application</h3>
+      <button class="modal-close" onclick="closeRejectModal()" aria-label="Close">&times;</button>
+    </div>
+    <label data-i18n="reject.reason">Reason for rejection</label>
+    <select id="rejectReason" class="reject-reason-select"></select>
+    <label data-i18n="reject.specific">Specific reason (shown to candidate)</label>
+    <textarea id="rejReason" class="rej-textarea"></textarea>
+    <label data-i18n="reject.suggestions">Actionable improvement suggestions (shown to candidate)</label>
+    <textarea id="rejSuggestions" class="rej-textarea"></textarea>
+    <label data-i18n="reject.missing">Missing requirements / criteria note (shown to candidate)</label>
+    <textarea id="rejMissing" class="rej-textarea"></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeRejectModal()">Cancel</button>
+      <button class="delete-btn" onclick="confirmReject()" data-i18n="reject.actions.confirm">Confirm Rejection</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interview Modal -->
+<div id="interviewModal" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="interviewTitle">
+    <div class="modal-head">
+      <h3 id="interviewTitle">Schedule Interview</h3>
+      <button class="modal-close" onclick="closeInterviewModal()" aria-label="Close">&times;</button>
+    </div>
+    <label>Interview Date &amp; Time</label>
+    <input id="intDate" type="datetime-local">
+    <label>Mode</label>
+    <select id="intMode">
+      <option value="">Select mode</option>
+      <option value="Video Call">Video Call</option>
+      <option value="Phone">Phone</option>
+      <option value="In-Person">In-Person</option>
+    </select>
+    <label>Location / Link</label>
+    <input id="intLink" placeholder="Meeting link or address">
+    <label>Notes</label>
+    <textarea id="intNotes" class="rej-textarea" placeholder="Interview notes for the candidate"></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeInterviewModal()">Cancel</button>
+      <button class="apply-btn" onclick="confirmInterview()">Schedule Interview</button>
+    </div>
+  </div>
+</div>
+
+<!-- Offer Letter Modal -->
+<div id="offerModal" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+    <div class="modal-head">
+      <h3 id="offerTitle">Send Offer Letter</h3>
+      <button class="modal-close" onclick="closeOfferModal()" aria-label="Close">&times;</button>
+    </div>
+    <label>Salary Offered (LPA)</label>
+    <input id="offSalary" placeholder="e.g. 8">
+    <label>Joining Date</label>
+    <input id="offJoining" type="date">
+    <label>Offer Message</label>
+    <textarea id="offMessage" class="rej-textarea" placeholder="Congratulations! We are pleased to offer you the position..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeOfferModal()">Cancel</button>
+      <button class="apply-btn" onclick="confirmOffer()">Send Offer</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   <p>&copy; 2026 Udyog Saarthi</p>
@@ -48,8 +205,10 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="employer.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>

@@ -3,17 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Track your job applications, interviews, offer letters and application history on Udyog Saarthi.">
 <title>My Applications - Udyog Saarthi</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="darkmode.css">
 <link rel="stylesheet" href="responsive.css">
 <link rel="manifest" href="manifest.json">
+<style>
+  .app-wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 30px; }
+  .app-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:24px; }
+  .app-stats .stat-card { padding:16px; }
+  .app-stats .stat-card p { font-size:1.6rem; }
+  .app-card { background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(0,0,0,.1); margin-bottom:18px; border-left:5px solid var(--primary); }
+  .app-card.head { border-left-color:var(--success); }
+  .app-card.rejected { border-left-color:#dc3545; }
+  .app-card.withdrawn { border-left-color:#6c757d; }
+  .app-card.offer { border-left-color:var(--accent); }
+  .app-card h3 { color:#0d6efd; margin-bottom:4px; }
+  .app-card .company { color:#6b7280; font-weight:bold; margin-bottom:8px; }
+  .steps { display:flex; align-items:center; gap:6px; margin:14px 0; flex-wrap:wrap; }
+  .step-item { display:flex; align-items:center; gap:6px; font-size:.82rem; }
+  .step-dot { width:26px; height:26px; border-radius:50%; background:#e2e8f0; color:#64748b; display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:bold; }
+  .step-dot.done { background:var(--success); color:#fff; }
+  .step-dot.current { background:var(--primary); color:#fff; }
+  .step-dot.fail { background:#dc3545; color:#fff; }
+  .step-line { width:18px; height:3px; background:#e2e8f0; border-radius:3px; }
+  .step-line.done { background:var(--success); }
+  .app-meta { font-size:.85rem; color:#6b7280; margin:6px 0; }
+  .app-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .app-actions button, .app-actions a { flex:1; min-width:120px; margin-top:0; text-align:center; text-decoration:none; padding:10px; border:none; border-radius:6px; font-weight:bold; cursor:pointer; display:inline-block; }
+  .btn-download { background:#0d6efd; color:#fff; }
+  .btn-withdraw { background:#ffc107; color:#222; }
+  .btn-offer { background:#198754; color:#fff; }
+  .btn-chat { background:#6f42c1; color:#fff; }
+  .status-pill { display:inline-block; padding:3px 12px; border-radius:20px; font-size:.78rem; font-weight:bold; }
+  .status-Submitted { background:#e7f1ff; color:#0d6efd; }
+  .status-Review { background:#fef3c7; color:#92400e; }
+  .status-Interview { background:#e0f2fe; color:#0369a1; }
+  .status-Offer { background:#d1fae5; color:#065f46; }
+  .status-Rejected { background:#fee2e2; color:#991b1b; }
+  .status-Withdrawn { background:#e5e7eb; color:#374151; }
+  .history-box { background:#f8fafc; border-radius:10px; padding:12px 16px; margin-top:12px; font-size:.85rem; }
+  .history-box h4 { color:#0d6efd; margin-bottom:8px; }
+  .history-item { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed #e5e7eb; }
+  .history-item:last-child { border-bottom:none; }
+  .offer-box { background:#fffbe8; border:1px solid #f0d97a; border-radius:12px; padding:16px; margin-top:12px; }
+  .offer-box h4 { color:#92400e; margin-bottom:8px; }
+  .interview-box { background:#e0f2fe; border:1px solid #bae6fd; border-radius:12px; padding:16px; margin-top:12px; }
+  .interview-box h4 { color:#0369a1; margin-bottom:8px; }
+  .empty-state { text-align:center; padding:50px 20px; color:#888; }
+  .summary-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:.9rem; }
+  .tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+  .tab { padding:8px 16px; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:20px; cursor:pointer; font-weight:bold; }
+  .tab.active { background:var(--primary); color:#fff; }
+</style>
 </head>
 <body>
 <div id="navbar"></div>
 
-<h1 class="page-title">My Applications</h1>
-<div id="applications" class="jobs"></div>
+<h1 class="page-title">📋 My Applications</h1>
+
+<div class="app-wrap">
+  <div class="tabs" id="appTabs"></div>
+  <div id="appStats" class="app-stats"></div>
+  <div id="applications"></div>
+</div>
 
 <footer>
   <p>&copy; 2026 Udyog Saarthi</p>
@@ -23,8 +77,11 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="profile.js"></script>
+<script src="applications.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>

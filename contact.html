@@ -3,26 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us - Udyog Saarthi</title>
+<title>Feedback &amp; Support - Udyog Saarthi</title>
+<meta name="description" content="Send feedback, report bugs, request features, raise support tickets and explore FAQs on Udyog Saarthi.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="darkmode.css">
 <link rel="stylesheet" href="responsive.css">
 <link rel="manifest" href="manifest.json">
+<style>
+  .support-wrap { max-width:900px; margin:0 auto; padding:0 20px 30px; }
+  .support-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .support-grid{grid-template-columns:1fr;} }
+  .support-card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  body.dark .support-card { background:#1c1c1c; color:#fff; }
+  .stars { font-size:1.6rem; cursor:pointer; letter-spacing:4px; }
+  .stars span { color:#ccc; }
+  .stars span.active { color:#f59e0b; }
+  .faq-item { background:#fff; border:1px solid #eee; border-radius:10px; margin-bottom:10px; overflow:hidden; }
+  body.dark .faq-item { background:#1c1c1c; border-color:#333; }
+  .faq-q { width:100%; display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border:none; background:transparent; font-size:1rem; font-weight:bold; cursor:pointer; color:inherit; }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease; padding:0 18px; }
+  .faq-item.open .faq-a { max-height:300px; padding:0 18px 14px; }
+  .faq-a div { color:#6b7280; font-size:.92rem; }
+  .ticket-card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  body.dark .ticket-card { background:#1c1c1c; color:#fff; }
+</style>
 </head>
 <body>
 <div id="navbar"></div>
 
-<h1 class="page-title" data-i18n="contact.title">Contact Us</h1>
-<div class="form">
-<label data-i18n="contact.name">Your Name</label>
-<input id="name" data-i18n="contact.name" placeholder="Your Name">
-<label data-i18n="auth.email">Email</label>
-<input id="email" type="email" data-i18n="auth.email" placeholder="Email">
-<label data-i18n="contact.subject">Subject</label>
-<input id="subject" data-i18n="contact.subject" placeholder="Subject">
-<label data-i18n="contact.message">Your Message</label>
-<textarea id="message" data-i18n="contact.message" placeholder="Your Message"></textarea>
-<button onclick="sendMessage()">Send Message</button>
+<h1 class="page-title">💬 Feedback &amp; Support Center</h1>
+
+<div class="support-wrap">
+  <div class="support-grid">
+    <!-- Review & Rating -->
+    <div class="support-card">
+      <h3>⭐ Rate Your Experience</h3>
+      <p style="color:#888;font-size:.9rem;">Rate the platform and share your review.</p>
+      <div class="stars" id="ratingStars">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+      </div>
+      <input id="reviewSubject" class="form-input" style="margin-top:10px;width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" placeholder="Subject" data-i18n="contact.subject">
+      <textarea id="reviewMsg" style="margin-top:8px;width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" rows="3" placeholder="Your review / message" data-i18n="contact.message"></textarea>
+      <button class="apply-btn" style="width:100%;margin-top:10px;" onclick="submitReview()">Submit Review</button>
+    </div>
+
+    <!-- Feedback form -->
+    <div class="support-card">
+      <h3>📮 Feedback Form</h3>
+      <select id="fbType" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;">
+        <option value="feedback">General Feedback</option>
+        <option value="bug">Report a Bug</option>
+        <option value="feature">Feature Request</option>
+      </select>
+      <input id="fbSubject" style="margin-top:8px;width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" placeholder="Short summary" data-i18n="contact.subject">
+      <textarea id="fbMsg" style="margin-top:8px;width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" rows="3" placeholder="Describe your feedback, bug or feature request" data-i18n="contact.message"></textarea>
+      <button class="apply-btn" style="width:100%;margin-top:10px;" onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+  </div>
+
+  <!-- Raise support ticket -->
+  <div class="ticket-card" style="margin-top:18px;">
+    <h3>🎫 Raise a Support Ticket</h3>
+    <label>Subject</label>
+    <input id="tktSubject" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" placeholder="Issue summary">
+    <label style="margin-top:10px;display:block;">Priority</label>
+    <select id="tktPriority" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;">
+      <option value="Low">Low</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="High">High</option>
+      <option value="Critical">Critical</option>
+    </select>
+    <label style="margin-top:10px;display:block;">Message</label>
+    <textarea id="tktMsg" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;" rows="3" placeholder="Describe your issue in detail"></textarea>
+    <button class="apply-btn" style="margin-top:10px;" onclick="raiseTicket()">Raise Ticket</button>
+    <span id="tktStatus"></span>
+  </div>
+
+  <!-- Help Center / FAQ -->
+  <h2 style="text-align:center;margin:30px 0 10px;">❓ Help Center &amp; FAQs</h2>
+  <div id="faqContainer">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I create an account? <span>+</span></button>
+      <div class="faq-a"><div>Click "Register" in the navigation bar, fill in your details and create your account. You can register as a job seeker or employer.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I apply for a job? <span>+</span></button>
+      <div class="faq-a"><div>Browse jobs, click "View" on a job card, then click "Apply". Fill the application form (auto-filled from your profile) and submit.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I track my applications? <span>+</span></button>
+      <div class="faq-a"><div>Go to "Applications" in the navigation bar. You can see the status of each application, download receipts and offer letters.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is the platform free? <span>+</span></button>
+      <div class="faq-a"><div>Yes! Udyog Saarthi is completely free for job seekers and employers. We are a government-aligned platform for employment.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I verify my certificate? <span>+</span></button>
+      <div class="faq-a"><div>Use the Certificate Verification tool in the Government section. Enter your registration number to check verification status.</div></div>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -33,23 +113,69 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
-<script src="sw-register.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="profile.js"></script>
 <script>
-function sendMessage() {
-  const data = {
-    name: document.getElementById('name').value.trim(),
-    email: document.getElementById('email').value.trim(),
-    subject: document.getElementById('subject').value.trim(),
-    message: document.getElementById('message').value.trim()
+(function () {
+  var selectedRating = 0;
+  window.selectRating = function (v) {
+    selectedRating = v;
+    document.querySelectorAll('#ratingStars span').forEach(function (s, i) {
+      s.classList.toggle('active', i < v);
+    });
   };
-  if (!data.name || !data.email || !data.message) {
-    alert('Please fill in all required fields.');
-    return;
-  }
-  localStorage.setItem('contactMessage', JSON.stringify(data));
-  alert('Message submitted successfully!');
-  document.querySelectorAll('input,textarea').forEach(function (e) { e.value = ''; });
-}
+
+  window.submitReview = function () {
+    var subject = (document.getElementById('reviewSubject').value || '').trim();
+    var msg = (document.getElementById('reviewMsg').value || '').trim();
+    if (selectedRating === 0) { alert('Please select a rating.'); return; }
+    if (!subject || !msg) { alert('Please fill subject and message.'); return; }
+    addFeedback('review', subject, msg, selectedRating);
+    addNotification((getCurrentUser() || {}).email, 'Review Submitted', 'Thank you for your review!', 'success');
+    document.getElementById('reviewSubject').value = '';
+    document.getElementById('reviewMsg').value = '';
+    selectedRating = 0;
+    document.querySelectorAll('#ratingStars span').forEach(function (s) { s.classList.remove('active'); });
+    alert('Review submitted. Thank you!');
+  };
+
+  window.submitFeedback = function () {
+    var type = document.getElementById('fbType').value;
+    var subject = (document.getElementById('fbSubject').value || '').trim();
+    var msg = (document.getElementById('fbMsg').value || '').trim();
+    if (!subject || !msg) { alert('Please fill in the summary and message.'); return; }
+    addFeedback(type, subject, msg, 0);
+    addNotification((getCurrentUser() || {}).email, 'Feedback Received', 'Thank you for your feedback!', 'info');
+    document.getElementById('fbSubject').value = '';
+    document.getElementById('fbMsg').value = '';
+    alert('Feedback submitted. Thank you!');
+  };
+
+  window.raiseTicket = function () {
+    var subject = (document.getElementById('tktSubject').value || '').trim();
+    var priority = document.getElementById('tktPriority').value;
+    var msg = (document.getElementById('tktMsg').value || '').trim();
+    if (!subject || !msg) { alert('Please fill subject and message.'); return; }
+    var t = addSupportTicket(subject, msg, priority);
+    var status = document.getElementById('tktStatus');
+    if (status) status.textContent = ' ✓ Ticket raised: ' + t.id;
+    addNotification((getCurrentUser() || {}).email, 'Support Ticket Raised', 'Your ticket ' + t.id + ' has been created. We will respond soon.', 'info');
+    alert('Support ticket raised successfully! Ticket ID: ' + t.id);
+  };
+
+  window.toggleFaq = function (btn) {
+    var item = btn.parentElement;
+    item.classList.toggle('open');
+    btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    window.selectRating(0);
+  });
+})();
 </script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
 </body>
 </html>

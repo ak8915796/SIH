@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Picks & Recent - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .jf-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 30px; }
+  .jf-section { margin-bottom: 30px; }
+  .jf-section h2 { color:#0d6efd; margin-bottom:6px; }
+  .jf-sub { color:#6b7280; font-size:.9rem; margin-bottom:14px; }
+  .jf-toolbar { text-align:center; margin-bottom:20px; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">🤖 AI Picks & Recently Viewed</h1>
+
+<div class="jf-wrap">
+  <div class="jf-toolbar">
+    <button class="filter-btn" onclick="location.href='jobs.html'">← Back to Jobs</button>
+  </div>
+
+  <div class="jf-section">
+    <h2>✨ AI Recommended for You</h2>
+    <p class="jf-sub">Based on your profile skills, education and location (rules-based simulation).</p>
+    <div id="aiRecs" class="jobs">Loading...</div>
+  </div>
+
+  <div class="jf-section">
+    <h2>🕐 Recently Viewed</h2>
+    <p class="jf-sub" id="recentSub">Jobs you have opened recently.</p>
+    <div id="recentJobs" class="jobs"></div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="security.js"></script>
+<script src="sw-register.js"></script>
+<script>
+function renderAI() {
+  const c = document.getElementById('aiRecs');
+  const recs = getAIRecommendations(6);
+  if (recs.length === 0) {
+    c.innerHTML = '<p class="empty">Complete your profile (skills, education) to get personalised AI recommendations.</p>';
+    return;
+  }
+  c.innerHTML = '';
+  recs.forEach(function (j) {
+    const card = document.createElement('div');
+    card.className = 'job';
+    card.innerHTML =
+      '<h3>' + j.title + '</h3>' +
+      '<p><b>' + j.company + '</b></p>' +
+      '<p>' + j.location + ' • ' + j.salary + '</p>' +
+      '<span class="cat-badge">' + (j.category || 'General') + '</span>' +
+      '<p class="type">' + (j.type || 'Full-time') + '</p>' +
+      '<div class="btn-group">' +
+        '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View</button>' +
+        '<button class="save-btn" onclick="saveJob(\'' + j.id + '\')">Save</button>' +
+        '<button class="apply-btn" onclick="applyJob(\'' + j.id + '\')">Apply</button>' +
+      '</div>';
+    c.appendChild(card);
+  });
+}
+
+function renderRecent() {
+  const c = document.getElementById('recentJobs');
+  const recent = getRecentlyViewed();
+  document.getElementById('recentSub').textContent = recent.length
+    ? 'Jobs you have opened recently.'
+    : 'No recently viewed jobs. Browse jobs and open a job to see it here.';
+  if (recent.length === 0) {
+    c.innerHTML = '<p class="empty">No recently viewed jobs yet.</p>';
+    return;
+  }
+  c.innerHTML = '';
+  recent.forEach(function (j) {
+    const card = document.createElement('div');
+    card.className = 'job';
+    card.innerHTML =
+      '<h3>' + j.title + '</h3>' +
+      '<p><b>' + j.company + '</b></p>' +
+      '<p>' + j.location + ' • ' + j.salary + '</p>' +
+      '<div class="btn-group">' +
+        '<button class="view-btn" onclick="openJob(\'' + j.id + '\')">View</button>' +
+        '<button class="save-btn" onclick="saveJob(\'' + j.id + '\')">Save</button>' +
+      '</div>';
+    c.appendChild(card);
+  });
+}
+
+function openJob(id) { recordJobView(id); location.href = 'job-details.html?job=' + id; }
+function applyJob(id) {
+  if (!isLoggedIn()) { alert('Please login to apply.'); location.href='login.html'; return; }
+  location.href = 'apply.html?job=' + id;
+}
+function saveJob(id) {
+  const job = getJobs().find(function (j) { return String(j.id) === String(id); });
+  if (!job) return;
+  const saved = getSavedJobs();
+  if (saved.some(function (s) { return String(s.id) === String(id); })) { alert('Job already saved.'); return; }
+  saved.push(job); saveSavedJobs(saved); alert('Job saved successfully!');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderAI();
+  renderRecent();
+});
+</script>
+</body>
+</html>

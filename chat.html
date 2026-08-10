@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chat with employers or applicants on Udyog Saarthi.">
+<title>Chat - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .chat-wrap { max-width:780px; margin:0 auto; padding:0 20px 30px; }
+  .chat-header { background:var(--primary); color:#fff; border-radius:14px 14px 0 0; padding:16px 20px; }
+  .chat-header h3 { margin:0; }
+  .chat-header p { margin:4px 0 0; opacity:.9; font-size:.85rem; }
+  .chat-box { background:#fff; border:1px solid #e5e7eb; border-top:none; border-radius:0 0 14px 14px; padding:16px; min-height:320px; max-height:460px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:75%; padding:10px 14px; border-radius:14px; font-size:.9rem; line-height:1.4; }
+  .msg.me { background:var(--primary); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  .msg.other { background:#f1f5f9; color:#222; align-self:flex-start; border-bottom-left-radius:4px; }
+  .msg .meta { font-size:.7rem; opacity:.75; margin-top:4px; display:block; }
+  .chat-input { display:flex; gap:8px; margin-top:12px; }
+  .chat-input input { flex:1; padding:12px; border:1px solid #e5e7eb; border-radius:8px; font-size:.95rem; }
+  .chat-input button { padding:12px 20px; border:none; background:var(--primary); color:#fff; border-radius:8px; font-weight:bold; cursor:pointer; }
+  .convo-list { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+  .convo-item { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:12px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .convo-item:hover { border-color:var(--primary); }
+  .convo-item .who { font-weight:bold; }
+  .convo-item .last { font-size:.82rem; color:#6b7280; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">💬 Messages</h1>
+
+<div class="chat-wrap">
+  <div id="convoList" class="convo-list"></div>
+  <div id="chatView" style="display:none;">
+    <div class="chat-header">
+      <h3 id="chatTitle">Conversation</h3>
+      <p id="chatSub"></p>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+      <input id="chatMsg" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()">Send ➤</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var currentAppId = new URLSearchParams(location.search).get('app');
+  var user = getCurrentUser();
+  var conversations = getChats();
+
+  function convoId(appId) { return 'convo-' + appId; }
+
+  function findApp(appId) {
+    return (getApplications() || []).find(function (a) { return String(a.id) === String(appId); });
+  }
+
+  function chatPartner(app) {
+    if (app && user) {
+      if (user.role === 'employer') return app.applicant || 'Applicant';
+      return app.company || 'Employer';
+    }
+    return 'Support';
+  }
+
+  function renderConvoList() {
+    var c = document.getElementById('convoList');
+    if (!c) return;
+    var apps = getApplications();
+    var myConvos = conversations.map(function (cv) {
+      var appId = cv.id.replace('convo-', '');
+      var app = apps.find(function (a) { return String(a.id) === String(appId); });
+      var lastMsg = cv.messages.length ? cv.messages[cv.messages.length - 1] : null;
+      return { id: cv.id, app: app, lastMsg: lastMsg };
+    }).filter(function (x) { return x.app; });
+
+    // Also allow starting from ?app=
+    if (currentAppId && !myConvos.find(function (x) { return x.id === convoId(currentAppId); })) {
+      var app = findApp(currentAppId);
+      if (app) myConvos.unshift({ id: convoId(currentAppId), app: app, lastMsg: null });
+    }
+
+    if (myConvos.length === 0) {
+      c.innerHTML = '<p class="empty">No conversations yet. Start a chat from an application or job.</p>';
+      return;
+    }
+    c.innerHTML = myConvos.map(function (x) {
+      return '<div class="convo-item" onclick="openConvo(\'' + x.app.id + '\')">' +
+        '<div><div class="who">' + (x.app.title || 'Job') + '</div>' +
+        '<div class="last">' + chatPartnerFor(x.app) + (x.lastMsg ? ' • ' + x.lastMsg.text : '') + '</div></div>' +
+        '<span style="font-size:1.3rem;">→</span></div>';
+    }).join('');
+
+    if (myConvos.length && myConvos[0].app) openConvo(myConvos[0].app.id);
+  }
+
+  function chatPartnerFor(app) {
+    if (user && user.role === 'employer') return (app.applicant || 'Applicant');
+    return (app.company || 'Employer');
+  }
+
+  window.openConvo = function (appId) {
+    currentAppId = appId;
+    var app = findApp(appId);
+    var cv = getChats().find(function (c) { return c.id === convoId(appId); });
+    if (!cv) {
+      cv = { id: convoId(appId), messages: [], createdAt: new Date().toISOString() };
+      var list = getChats();
+      list.push(cv);
+      saveChats(list);
+    }
+    document.getElementById('chatView').style.display = 'block';
+    document.getElementById('chatTitle').textContent = (app ? app.title : 'Conversation') + ' — ' + (app ? app.company : '');
+    document.getElementById('chatSub').textContent = 'Chatting with ' + chatPartnerFor(app);
+    renderChat(cv);
+  };
+
+  function renderChat(cv) {
+    var box = document.getElementById('chatBox');
+    if (!box) return;
+    if (!cv.messages.length) {
+      box.innerHTML = '<p class="empty" style="margin:auto;">No messages yet. Say hello!</p>';
+      return;
+    }
+    box.innerHTML = cv.messages.map(function (m) {
+      var me = user && String(m.from) === String(user.email || user.name);
+      return '<div class="msg ' + (me ? 'me' : 'other') + '">' +
+        (me ? '' : '<b>' + m.fromName + '</b><br>') + m.text +
+        '<span class="meta">' + new Date(m.time).toLocaleTimeString() + '</span></div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  window.sendMessage = function () {
+    var input = document.getElementById('chatMsg');
+    var text = input.value.trim();
+    if (!text || !currentAppId) return;
+    var app = findApp(currentAppId);
+    var from = user ? (user.email || user.name || 'You') : 'Guest';
+    var fromName = user ? (user.name || 'You') : 'Guest';
+    sendChat(convoId(currentAppId), from, fromName, text);
+    input.value = '';
+    var cv = getChats().find(function (c) { return c.id === convoId(currentAppId); });
+    renderChat(cv);
+    renderConvoList();
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!isLoggedIn() || !user) {
+      var c = document.getElementById('convoList');
+      if (c) c.innerHTML = '<p class="empty">Please <a href="login.html">login</a> to use chat.</p>';
+      return;
+    }
+    renderConvoList();
+  });
+})();
+</script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

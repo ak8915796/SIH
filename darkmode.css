@@ -26,6 +26,13 @@ body.dark .form textarea {
   border-color: #555;
   color: #fff;
 }
+body.dark .oauth-divider { color: #aaa; }
+body.dark .oauth-divider::before,
+body.dark .oauth-divider::after { background: #555; }
+body.dark .oauth-google { background: #333; border-color: #555; color: #fff; }
+body.dark .oauth-google:hover { background: #444; }
+body.dark .oauth-github { background: #0d1117; border-color: #555; color: #fff; }
+body.dark .oauth-github:hover { background: #161b22; }
 body.dark .form label { color: #ccc; }
 body.dark .job-details .desc { color: #ddd; }
 body.dark .empty { color: #aaa; }

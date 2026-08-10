@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Security - Udyog Saarthi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .security-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:20px; padding:20px; max-width:1000px; margin:0 auto; }
+  .security-card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+  .security-card h3 { color:var(--primary); margin-bottom:14px; }
+  .security-card button { width:100%; margin-top:10px; }
+  .sim-console { max-width:720px; margin:20px auto; background:#0f172a; color:#4ade80; border-radius:10px; padding:14px; font-size:.85rem; font-family:monospace; max-height:180px; overflow-y:auto; }
+  .sim-console div { padding:2px 0; border-bottom:1px solid #1e293b; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">Account Security</h1>
+
+<div class="security-grid">
+  <!-- Email verification -->
+  <div class="security-card">
+    <h3>📧 Email Verification</h3>
+    <p>Verify your email to secure your account and receive job updates.</p>
+    <button onclick="sendVerificationOTP()">Send Verification OTP</button>
+    <label style="font-weight:bold;margin-top:12px;display:block;">Enter OTP</label>
+    <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
+    <button class="btn-secondary" onclick="verifyEmailOTP()">Verify Email</button>
+    <p id="verifyMsg" class="status"></p>
+  </div>
+
+  <!-- Change password -->
+  <div class="security-card">
+    <h3>🔒 Change Password</h3>
+    <form id="changePassForm">
+      <label>Current Password</label>
+      <input id="oldPassword" type="password" placeholder="Current password">
+      <label>New Password</label>
+      <input id="newPassword" type="password" placeholder="Min 8 chars, upper+lower+number+special">
+      <label>Confirm New Password</label>
+      <input id="confirmNew" type="password" placeholder="Re-enter new password">
+      <button onclick="changePassword()">Change Password</button>
+    </form>
+  </div>
+
+  <!-- 2FA -->
+  <div class="security-card">
+    <h3>🔐 Two-Factor Authentication (2FA)</h3>
+    <p>Strengthen your account security with an extra verification step.</p>
+    <label class="checkbox-label"><input type="checkbox" id="enable2fa" onchange="toggle2FA()"> <span>Enable 2FA</span></label>
+    <div id="twofaStep" style="display:none;">
+      <label>Enter 2FA OTP</label>
+      <input id="twofaOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
+      <button class="btn-secondary" onclick="confirm2FA()">Confirm 2FA</button>
+    </div>
+  </div>
+
+  <!-- Sessions -->
+  <div class="security-card">
+    <h3>🖥️ Active Sessions</h3>
+    <div id="sessionsList"></div>
+    <button class="delete-btn" onclick="logoutAllDevices()">Logout from all devices</button>
+  </div>
+</div>
+
+<div id="simConsole" class="sim-console" style="display:none;"></div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="security.js"></script>
+<script>
+(function () {
+  var user = getCurrentUser();
+  if (!isLoggedIn() || !user) { location.href = 'login.html'; return; }
+  var box = document.getElementById('enable2fa');
+  if (user.twofa) box.checked = true;
+  renderSessions();
+})();
+</script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

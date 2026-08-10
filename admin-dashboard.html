@@ -4,27 +4,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard - Udyog Saarthi</title>
+<meta name="description" content="Admin panel to manage users, employers, jobs, reports, analytics and content on Udyog Saarthi.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="darkmode.css">
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="dashboard.css">
 <link rel="manifest" href="manifest.json">
+<style>
+  .admin-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:0 auto 24px; max-width:1000px; }
+  .admin-tab { padding:10px 18px; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:24px; cursor:pointer; font-weight:bold; }
+  .admin-tab.active { background:var(--primary); color:#fff; }
+  .admin-section { max-width:1000px; margin:0 auto; padding:0 20px 30px; }
+  .admin-section h2 { text-align:center; margin-bottom:16px; }
+  .manage-row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .manage-row button { padding:8px 14px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+  .btn-approve { background:#198754; color:#fff; }
+  .btn-reject { background:#dc3545; color:#fff; }
+.bg-soft { background:#f8fafc; border-radius:10px; padding:16px; margin-bottom:16px; }
+  body.dark .bg-soft { background:#1c1c1c; }
+  .autosave-status { max-width:1000px; margin:0 auto; padding:10px 20px; text-align:center; font-weight:bold; font-size:.9rem; border-radius:8px; background:#e9f7ef; color:#198754; }
+  .autosave-status.saving { background:#fff3cd; color:#856404; }
+  .autosave-status.offline { background:#fde2e2; color:#842029; }
+  .autosave-status.loaded { background:#e7f1ff; color:#0d6efd; }
+  .autosave-hint { text-align:center; color:#888; font-size:.85rem; margin-top:6px; }
+  body.dark .autosave-status { background:#233; color:#7ee2a8; }
+  body.dark .autosave-status.saving { background:#3d3411; color:#ffd966; }
+  body.dark .autosave-status.offline { background:#3a1a1a; color:#f2a0a0; }
+  body.dark .autosave-status.loaded { background:#122036; color:#8ab4f8; }
+</style>
 </head>
 <body>
 <div id="navbar"></div>
 
 <h1 class="page-title">Admin Dashboard</h1>
 
-<section class="dashboard">
-<div class="stat-card"><h3>Total Jobs</h3><p id="totalJobs">0</p></div>
-<div class="stat-card"><h3>Total Users</h3><p id="totalUsers">0</p></div>
+<div class="admin-tabs">
+  <button class="admin-tab active" onclick="showAdminTab('overview')">📊 Overview</button>
+  <button class="admin-tab" onclick="showAdminTab('jobs')">💼 Job Approvals</button>
+  <button class="admin-tab" onclick="showAdminTab('users')">👥 Users &amp; Employers</button>
+  <button class="admin-tab" onclick="showAdminTab('reports')">🚩 Reports</button>
+  <button class="admin-tab" onclick="showAdminTab('feedback')">💬 Feedback</button>
+  <button class="admin-tab" onclick="showAdminTab('content')">📝 Content</button>
+</div>
+
+<!-- Overview -->
+<section class="admin-section" id="tab-overview">
+  <div class="dashboard" id="overviewStats">
+    <div class="stat-card"><h3>Total Jobs</h3><p id="totalJobs">0</p></div>
+    <div class="stat-card"><h3>Total Users</h3><p id="totalUsers">0</p></div>
+    <div class="stat-card"><h3>Employers</h3><p id="totalEmployers">0</p></div>
+    <div class="stat-card"><h3>Applications</h3><p id="totalApplications">0</p></div>
+    <div class="stat-card"><h3>Page Views</h3><p id="totalViews">0</p></div>
+    <div class="stat-card"><h3>Open Reports</h3><p id="totalReports">0</p></div>
+  </div>
+  <h3 style="text-align:center;margin:20px 0;">Top Pages</h3>
+  <div id="topPages" class="bg-soft"></div>
+  <h3 style="text-align:center;margin:20px 0;">Applications by Status</h3>
+  <div id="appsByStatus" class="bg-soft"></div>
 </section>
 
-<h2 class="page-title">Manage Jobs</h2>
-<div id="jobs" class="jobs"></div>
+<!-- Job Approvals -->
+<section class="admin-section" id="tab-jobs" style="display:none;">
+  <h2>Job Approvals</h2>
+  <div id="jobs" class="jobs"></div>
+</section>
 
-<h2 class="page-title">Registered Users</h2>
-<div id="users" class="jobs"></div>
+<!-- Users & Employers -->
+<section class="admin-section" id="tab-users" style="display:none;">
+  <h2>Registered Users</h2>
+  <div id="users" class="jobs"></div>
+  <h2 style="margin-top:30px;">Employers</h2>
+  <div id="employers" class="jobs"></div>
+</section>
+
+<!-- Reports -->
+<section class="admin-section" id="tab-reports" style="display:none;">
+  <h2>Job Reports</h2>
+  <div id="reportsList" class="jobs"></div>
+</section>
+
+<!-- Feedback -->
+<section class="admin-section" id="tab-feedback" style="display:none;">
+  <h2>User Feedback</h2>
+  <div id="feedbackList" class="jobs"></div>
+</section>
+
+<!-- Content Management -->
+<section class="admin-section" id="tab-content" style="display:none;">
+  <div class="autosave-status" id="content-save-status">All changes saved</div>
+
+  <h2>Announcements</h2>
+  <div class="form">
+    <input id="annTitle" placeholder="Announcement title" autocomplete="off">
+    <textarea id="annBody" placeholder="Announcement body"></textarea>
+    <button onclick="addAnnouncementAdmin()">Publish Announcement</button>
+  </div>
+  <div id="announcements" class="jobs"></div>
+
+  <h2 style="margin-top:30px;">FAQs</h2>
+  <div class="form">
+    <input id="faqQ" placeholder="Question" autocomplete="off">
+    <textarea id="faqA" placeholder="Answer"></textarea>
+    <button onclick="addFAQAdmin()">Publish FAQ</button>
+  </div>
+  <p class="autosave-hint">✏️ Your drafts auto-save as you type. Press <b>Publish</b> to make them live.</p>
+  <div id="faqs" class="jobs"></div>
+</section>
+
+<!-- User Detail Modal -->
+<div id="userModal" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-head">
+      <h3 id="userModalTitle">User Data</h3>
+      <button class="modal-close" onclick="closeUserModal()" aria-label="Close">&times;</button>
+    </div>
+    <div id="userModalBody" class="user-modal-body"></div>
+  </div>
+</div>
 
 <footer>
   <p>&copy; 2026 Udyog Saarthi</p>
@@ -34,8 +130,10 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="admin.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>

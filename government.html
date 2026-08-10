@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government &amp; Sarkari Services - Udyog Saarthi</title>
+<meta name="description" content="Government jobs, skill development schemes, apprenticeships, employment offices and certificate verification on Udyog Saarthi.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="darkmode.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="manifest" href="manifest.json">
+<style>
+  .gov-wrap { max-width:1000px; margin:0 auto; padding:0 20px 40px; }
+  .gov-section { background:#fff; border-radius:14px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,.08); margin-bottom:20px; }
+  body.dark .gov-section { background:#1c1c1c; color:#fff; }
+  .scheme-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px){ .scheme-grid{grid-template-columns:1fr;} }
+  .scheme-card { border:1px solid #eee; border-radius:12px; padding:16px; }
+  body.dark .scheme-card { border-color:#333; }
+  .scheme-card h4 { color:var(--primary); margin:0 0 6px; }
+  .scheme-card .org { font-size:.8rem; color:#888; }
+  .office-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee; flex-wrap:wrap; gap:4px; }
+  body.dark .office-row { border-color:#333; }
+  .gov-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; }
+  .gov-tab { padding:10px 16px; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:24px; cursor:pointer; font-weight:bold; }
+  .gov-tab.active { background:var(--primary); color:#fff; }
+  .gov-panel { display:none; }
+  .gov-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<h1 class="page-title">🏛️ Government &amp; Sarkari Services</h1>
+
+<div class="gov-wrap">
+  <div class="gov-tabs">
+    <button class="gov-tab active" onclick="showGovTab('jobs')">💼 Govt Jobs</button>
+    <button class="gov-tab" onclick="showGovTab('schemes')">🎓 Skill Schemes</button>
+    <button class="gov-tab" onclick="showGovTab('offices')">🏢 Employment Offices</button>
+    <button class="gov-tab" onclick="showGovTab('verify')">✅ Certificate Verification</button>
+  </div>
+
+  <!-- Govt Jobs -->
+  <div class="gov-panel active" id="panel-jobs">
+    <div class="gov-section">
+      <h3>Sarkari Naukri &amp; Defence Exams</h3>
+      <p style="color:#888;">Verified government job openings across India.</p>
+      <div class="jobs" id="govJobList"></div>
+    </div>
+  </div>
+
+  <!-- Schemes -->
+  <div class="gov-panel" id="panel-schemes">
+    <div class="gov-section">
+      <h3>Skill Development &amp; Apprenticeship Schemes</h3>
+      <p style="color:#888;">Government programs to upskill and fund your career.</p>
+      <div class="scheme-grid" id="schemeList"></div>
+    </div>
+  </div>
+
+  <!-- Employment Offices -->
+  <div class="gov-panel" id="panel-offices">
+    <div class="gov-section">
+      <h3>Nearby Employment Offices</h3>
+      <p style="color:#888;">Locate the nearest employment exchange / office.</p>
+      <div id="officeList"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Verification -->
+  <div class="gov-panel" id="panel-verify">
+    <div class="gov-section">
+      <h3>Certificate Verification</h3>
+      <p style="color:#888;">Verify educational / professional certificates using registration number.</p>
+      <input id="certRegNo" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;" placeholder="Enter registration number">
+      <button class="apply-btn" style="margin-top:10px;" onclick="verifyCert()">Verify Certificate</button>
+      <div id="certResult" style="margin-top:16px;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Udyog Saarthi</p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="nav.js"></script>
+<script src="theme.js"></script>
+<script src="accessibility.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="profile.js"></script>
+<script>
+function showGovTab(name) {
+  document.querySelectorAll('.gov-tab').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('onclick').indexOf("'" + name + "'") !== -1);
+  });
+  ['jobs','schemes','offices','verify'].forEach(function (t) {
+    var el = document.getElementById('panel-' + t);
+    if (el) el.classList.toggle('active', t === name);
+  });
+}
+
+function renderGovJobs() {
+  var c = document.getElementById('govJobList');
+  if (!c) return;
+  var govJobs = getJobs().filter(function (j) {
+    return j.category === 'Government Jobs' || (j.type || '') === 'Government';
+  });
+  if (govJobs.length === 0) { c.innerHTML = '<p class="empty">No government jobs currently listed.</p>'; return; }
+  c.innerHTML = govJobs.map(function (j) {
+    return '<div class="job">' +
+      '<h3>' + j.title + '</h3>' +
+      '<p><b>' + j.company + '</b></p>' +
+      '<p>' + j.location + ' • ' + j.salary + '</p>' +
+      '<p>' + j.description + '</p>' +
+      '<div class="btn-group">' +
+      '<button class="view-btn" onclick="location.href=\'job-details.html?job=' + j.id + '\'">View</button>' +
+      '<button class="apply-btn" onclick="location.href=\'apply.html?job=' + j.id + '\'">Apply</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function renderSchemes() {
+  var c = document.getElementById('schemeList');
+  if (!c) return;
+  var schemes = getGovSchemes();
+  c.innerHTML = schemes.map(function (s) {
+    var icon = s.type === 'Skill Development' ? '🎓' : s.type === 'Apprenticeship' ? '🛠️' : '💰';
+    return '<div class="scheme-card">' +
+      '<h4>' + icon + ' ' + s.name + '</h4>' +
+      '<span class="org">' + s.org + ' • ' + s.type + '</span>' +
+      '<p style="margin-top:8px;color:#555;font-size:.9rem;">' + s.desc + '</p></div>';
+  }).join('');
+}
+
+function renderOffices() {
+  var c = document.getElementById('officeList');
+  if (!c) return;
+  var offices = getEmploymentOffices();
+  c.innerHTML = '<h4>All India Employment Offices</h4>' + offices.map(function (o) {
+    return '<div class="office-row">' +
+      '<span><b>📍 ' + o.city + '</b>, ' + o.state + '</span>' +
+      '<span style="color:#888;">' + o.office + '</span></div>';
+  }).join('');
+}
+
+function verifyCert() {
+  var regNo = document.getElementById('certRegNo').value.trim();
+  var c = document.getElementById('certResult');
+  if (!regNo) { c.innerHTML = '<p class="empty">Please enter a registration number.</p>'; return; }
+  var res = verifyCertificate(regNo);
+  if (res.ok) {
+    c.innerHTML = '<div style="background:#d1fae5;border-radius:8px;padding:16px;color:#065f46;">' +
+      '<b>✅ Certificate Verified</b><br>' +
+      'Holder: ' + res.cert.holder + '<br>' +
+      'Certificate: ' + res.cert.name + '<br>' +
+      'Issued by: ' + res.cert.issuer + '<br>' +
+      'Reg No: ' + regNo + '</div>';
+  } else {
+    c.innerHTML = '<div style="background:#fee2e2;border-radius:8px;padding:16px;color:#991b1b;">' +
+      '❌ ' + res.msg + '</div>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderGovJobs();
+  renderSchemes();
+  renderOffices();
+});
+</script>
+<script>if (window.DB) window.DB.init();</script>
+<script src="sw-register.js"></script>
+</body>
+</html>

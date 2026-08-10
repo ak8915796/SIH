@@ -13,211 +13,237 @@
 <body>
 <div id="navbar"></div>
 
-<section class="hero">
-  <h1 data-i18n="hero.title">Find Your Dream Job</h1>
-  <p data-i18n="hero.sub">Verified jobs, internships, government exams and career opportunities.</p>
-  <a href="jobs.html"><button data-i18n="hero.browse">Browse Jobs</button></a>
-  <a href="learn.html"><button class="hero-btn2" data-i18n="hero.learn">Learn New Skills</button></a>
-</section>
+<!-- Slider / Pagination bar -->
+<div class="page-slider" id="pageSlider">
+  <button class="nav-arrow" id="prevPage" onclick="goHomePage(0)" disabled>&#9664;</button>
+  <span class="slider-label">Home</span>
+  <button class="slider-btn active" data-page="1" onclick="goHomePage(0)">Page 1</button>
+  <button class="slider-btn" data-page="2" onclick="goHomePage(1)">Page 2</button>
+  <button class="nav-arrow" id="nextPage" onclick="goHomePage(1)">&#9654;</button>
+</div>
 
-<section class="search">
-  <input id="searchBox" data-i18n="search.placeholder" placeholder="Search by job title, company or location">
-  <button onclick="searchJob()" data-i18n="search.btn">Search</button>
-</section>
+<!-- ==================== PAGE 1 ==================== -->
+<div class="home-page active" id="homePage1">
+  <section class="hero">
+    <h1 data-i18n="hero.title">Find Your Dream Job</h1>
+    <p data-i18n="hero.sub">Verified jobs, internships, government exams and career opportunities.</p>
+    <a href="jobs.html"><button data-i18n="hero.browse">Browse Jobs</button></a>
+    <a href="learn.html"><button class="hero-btn2" data-i18n="hero.learn">Learn New Skills</button></a>
+  </section>
 
-<section class="section-block">
-  <h2 class="section-title" data-i18n="cat.title">Explore Job Categories</h2>
-  <p class="section-sub" data-i18n="cat.sub">Find jobs matching your degree and career goals</p>
-  <div class="category-grid">
-    <a href="jobs.html?cat=IT" class="cat-card">
-      <span class="cat-icon">💻</span>
-      <h3>IT &amp; Engineering</h3>
-      <p>Software, Civil, Mechanical &amp; more</p>
-    </a>
-    <a href="jobs.html?cat=Government" class="cat-card">
-      <span class="cat-icon">🏛️</span>
-      <h3>Government Jobs</h3>
-      <p>AFCAT, CDS, UPSC, BPSC, SSC</p>
-    </a>
-    <a href="jobs.html?cat=Finance" class="cat-card">
-      <span class="cat-icon">💰</span>
-      <h3>Finance &amp; Commerce</h3>
-      <p>B.Com, Accounting, Banking</p>
-    </a>
-    <a href="jobs.html?cat=Management" class="cat-card">
-      <span class="cat-icon">📈</span>
-      <h3>Management</h3>
-      <p>BBA, Marketing, HR, Operations</p>
-    </a>
-    <a href="jobs.html?cat=Media" class="cat-card">
-      <span class="cat-icon">📰</span>
-      <h3>Media &amp; Journalism</h3>
-      <p>Reporting, Editing, Content</p>
-    </a>
-    <a href="jobs.html?cat=Event" class="cat-card">
-      <span class="cat-icon">🎪</span>
-      <h3>Event Management</h3>
-      <p>Planning, Weddings, Corporate</p>
-    </a>
-    <a href="jobs.html?cat=Healthcare" class="cat-card">
-      <span class="cat-icon">🩺</span>
-      <h3>Healthcare</h3>
-      <p>Nursing, Pharmacy, Paramedical</p>
-    </a>
-    <a href="jobs.html?cat=Education" class="cat-card">
-      <span class="cat-icon">📚</span>
-      <h3>Education &amp; Teaching</h3>
-      <p>Teachers, Trainers, Tutors</p>
-    </a>
-    <a href="jobs.html?cat=Retail" class="cat-card">
-      <span class="cat-icon">🛒</span>
-      <h3>Retail &amp; Sales</h3>
-      <p>Sales Associates, Store Staff</p>
-    </a>
-    <a href="jobs.html?cat=Hospitality" class="cat-card">
-      <span class="cat-icon">🍽️</span>
-      <h3>Hospitality &amp; Food</h3>
-      <p>Chefs, Waiters, Hotel Staff</p>
-    </a>
-    <a href="jobs.html?cat=Transport" class="cat-card">
-      <span class="cat-icon">🚚</span>
-      <h3>Transport &amp; Driving</h3>
-      <p>Drivers, Logistics, Delivery</p>
-    </a>
-    <a href="jobs.html?cat=Skilled" class="cat-card">
-      <span class="cat-icon">🔧</span>
-      <h3>Skilled Workers</h3>
-      <p>Electricians, Plumbers, Masons</p>
-    </a>
-    <a href="jobs.html?cat=Security" class="cat-card">
-      <span class="cat-icon">🛡️</span>
-      <h3>Security</h3>
-      <p>Guards, Surveillance</p>
-    </a>
-    <a href="jobs.html?cat=Beauty" class="cat-card">
-      <span class="cat-icon">💇</span>
-      <h3>Beauty &amp; Wellness</h3>
-      <p>Salons, Fitness, Spa</p>
-    </a>
-    <a href="jobs.html?cat=Agriculture" class="cat-card">
-      <span class="cat-icon">🌾</span>
-      <h3>Agriculture</h3>
-      <p>Farming, Agri-Tech</p>
-    </a>
-    <a href="jobs.html?cat=Legal" class="cat-card">
-      <span class="cat-icon">⚖️</span>
-      <h3>Legal</h3>
-      <p>Lawyers, Paralegals</p>
-    </a>
-    <a href="jobs.html?cat=Science" class="cat-card">
-      <span class="cat-icon">🔬</span>
-      <h3>Science &amp; Research</h3>
-      <p>Research Assistants, Labs</p>
-    </a>
-    <a href="jobs.html?cat=Sports" class="cat-card">
-      <span class="cat-icon">🏅</span>
-      <h3>Sports &amp; Fitness</h3>
-      <p>Coaches, Trainers</p>
-    </a>
+  <section class="search">
+    <input id="searchBox" data-i18n="search.placeholder" placeholder="Search by job title, company or location">
+    <button onclick="searchJob()" data-i18n="search.btn">Search</button>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-title" data-i18n="cat.title">Explore Job Categories</h2>
+    <p class="section-sub" data-i18n="cat.sub">Find jobs matching your degree and career goals</p>
+    <div class="category-grid">
+      <a href="jobs.html?cat=IT" class="cat-card">
+        <span class="cat-icon">💻</span>
+        <h3>IT &amp; Engineering</h3>
+        <p>Software, Civil, Mechanical &amp; more</p>
+      </a>
+      <a href="jobs.html?cat=Government" class="cat-card">
+        <span class="cat-icon">🏛️</span>
+        <h3>Government Jobs</h3>
+        <p>AFCAT, CDS, UPSC, BPSC, SSC</p>
+      </a>
+      <a href="jobs.html?cat=Finance" class="cat-card">
+        <span class="cat-icon">💰</span>
+        <h3>Finance &amp; Commerce</h3>
+        <p>B.Com, Accounting, Banking</p>
+      </a>
+      <a href="jobs.html?cat=Management" class="cat-card">
+        <span class="cat-icon">📈</span>
+        <h3>Management</h3>
+        <p>BBA, Marketing, HR, Operations</p>
+      </a>
+      <a href="jobs.html?cat=Media" class="cat-card">
+        <span class="cat-icon">📰</span>
+        <h3>Media &amp; Journalism</h3>
+        <p>Reporting, Editing, Content</p>
+      </a>
+      <a href="jobs.html?cat=Event" class="cat-card">
+        <span class="cat-icon">🎪</span>
+        <h3>Event Management</h3>
+        <p>Planning, Weddings, Corporate</p>
+      </a>
+      <a href="jobs.html?cat=Healthcare" class="cat-card">
+        <span class="cat-icon">🩺</span>
+        <h3>Healthcare</h3>
+        <p>Nursing, Pharmacy, Paramedical</p>
+      </a>
+      <a href="jobs.html?cat=Education" class="cat-card">
+        <span class="cat-icon">📚</span>
+        <h3>Education &amp; Teaching</h3>
+        <p>Teachers, Trainers, Tutors</p>
+      </a>
+      <a href="jobs.html?cat=Retail" class="cat-card">
+        <span class="cat-icon">🛒</span>
+        <h3>Retail &amp; Sales</h3>
+        <p>Sales Associates, Store Staff</p>
+      </a>
+      <a href="jobs.html?cat=Hospitality" class="cat-card">
+        <span class="cat-icon">🍽️</span>
+        <h3>Hospitality &amp; Food</h3>
+        <p>Chefs, Waiters, Hotel Staff</p>
+      </a>
+      <a href="jobs.html?cat=Transport" class="cat-card">
+        <span class="cat-icon">🚚</span>
+        <h3>Transport &amp; Driving</h3>
+        <p>Drivers, Logistics, Delivery</p>
+      </a>
+      <a href="jobs.html?cat=Skilled" class="cat-card">
+        <span class="cat-icon">🔧</span>
+        <h3>Skilled Workers</h3>
+        <p>Electricians, Plumbers, Masons</p>
+      </a>
+      <a href="jobs.html?cat=Security" class="cat-card">
+        <span class="cat-icon">🛡️</span>
+        <h3>Security</h3>
+        <p>Guards, Surveillance</p>
+      </a>
+      <a href="jobs.html?cat=Beauty" class="cat-card">
+        <span class="cat-icon">💇</span>
+        <h3>Beauty &amp; Wellness</h3>
+        <p>Salons, Fitness, Spa</p>
+      </a>
+      <a href="jobs.html?cat=Agriculture" class="cat-card">
+        <span class="cat-icon">🌾</span>
+        <h3>Agriculture</h3>
+        <p>Farming, Agri-Tech</p>
+      </a>
+      <a href="jobs.html?cat=Legal" class="cat-card">
+        <span class="cat-icon">⚖️</span>
+        <h3>Legal</h3>
+        <p>Lawyers, Paralegals</p>
+      </a>
+      <a href="jobs.html?cat=Science" class="cat-card">
+        <span class="cat-icon">🔬</span>
+        <h3>Science &amp; Research</h3>
+        <p>Research Assistants, Labs</p>
+      </a>
+      <a href="jobs.html?cat=Sports" class="cat-card">
+        <span class="cat-icon">🏅</span>
+        <h3>Sports &amp; Fitness</h3>
+        <p>Coaches, Trainers</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="gov-banner">
+    <h2 data-i18n="gov.title">🏛️ Sarkari Naukri &amp; Defence Exams</h2>
+    <p data-i18n="gov.sub">Prepare for UPSC, BPSC, AFCAT, CDS, NDA, SSC and Banking jobs with verified government openings.</p>
+    <a href="jobs.html?cat=Government"><button class="hero-btn2" data-i18n="hero.browse">View Govt Jobs</button></a>
+  </section>
+</div>
+<!-- ==================== END PAGE 1 ==================== -->
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="home-page" id="homePage2">
+  <section class="section-block">
+    <h2 class="section-title" data-i18n="featured.title">🔥 Featured Jobs</h2>
+    <p class="section-sub" data-i18n="featured.sub">Handpicked opportunities from top employers</p>
+    <section id="jobContainer" class="jobs"></section>
+  </section>
+
+  <section class="section-block skills-section">
+    <h2 class="section-title" data-i18n="skills.title">🛠️ Skills in Demand</h2>
+    <p class="section-sub" data-i18n="skills.sub">Trending skills that employers are hiring for in 2026</p>
+    <div id="skillsContainer" class="skills-grid"></div>
+    <div class="center-btn">
+      <a href="learn.html"><button class="hero-btn2" data-i18n="skills.start">Start Learning</button></a>
+    </div>
+  </section>
+
+  <section class="learn-cta">
+    <h2 data-i18n="learncta.title">🚀 Learn Something New Today</h2>
+    <p data-i18n="learncta.sub">Explore free courses in B.Tech, BCA, BBA, B.Com, Journalism and Event Management. Build in-demand skills and boost your career.</p>
+    <div class="learn-preview-grid">
+      <a href="learn.html" class="learn-preview">
+        <span class="lp-icon">💻</span>
+        <span class="lp-name">B.Tech</span>
+        <span class="lp-sub">Computer Science &amp; Engineering</span>
+      </a>
+      <a href="learn.html" class="learn-preview">
+        <span class="lp-icon">📈</span>
+        <span class="lp-name">BBA</span>
+        <span class="lp-sub">Business &amp; Management</span>
+      </a>
+      <a href="learn.html" class="learn-preview">
+        <span class="lp-icon">💰</span>
+        <span class="lp-name">B.Com</span>
+        <span class="lp-sub">Commerce &amp; Finance</span>
+      </a>
+      <a href="learn.html" class="learn-preview">
+        <span class="lp-icon">🎪</span>
+        <span class="lp-name">Event Mgmt</span>
+        <span class="lp-sub">Planning &amp; Hospitality</span>
+      </a>
+    </div>
+    <a href="learn.html"><button class="hero-btn2">Explore All Courses</button></a>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-title" data-i18n="why.title">Why Choose Udyog Saarthi?</h2>
+    <div class="dashboard">
+      <div class="stat-card">
+        <h3 data-i18n="why.verified">Verified Jobs</h3>
+        <p>5,000+</p>
+      </div>
+      <div class="stat-card">
+        <h3 data-i18n="why.companies">Companies</h3>
+        <p>1,200+</p>
+      </div>
+      <div class="stat-card">
+        <h3 data-i18n="why.seekers">Job Seekers</h3>
+        <p>2,50,000+</p>
+      </div>
+      <div class="stat-card">
+        <h3 data-i18n="why.exams">Govt. Exams</h3>
+        <p>50+</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-title" data-i18n="how.title">How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3 data-i18n="how.step1">Create Your Profile</h3>
+        <p data-i18n="how.step1d">Register and build your professional profile in minutes.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3 data-i18n="how.step2">Search &amp; Save Jobs</h3>
+        <p>Browse thousands of verified jobs and save your favourites.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3 data-i18n="how.step3">Apply &amp; Track</h3>
+        <p>Apply with one click and track your applications easily.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3 data-i18n="how.step4">Learn &amp; Grow</h3>
+        <p>Upskill with free courses to stand out from the crowd.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slider / Pagination bar at bottom -->
+  <div class="page-slider" id="pageSliderBottom">
+    <button class="nav-arrow" id="prevPageBottom" onclick="goHomePage(0)" disabled>&#9664;</button>
+    <span class="slider-label">Home</span>
+    <button class="slider-btn active" data-page="1" onclick="goHomePage(0)">Page 1</button>
+    <button class="slider-btn" data-page="2" onclick="goHomePage(1)">Page 2</button>
+    <button class="nav-arrow" id="nextPageBottom" onclick="goHomePage(1)">&#9654;</button>
   </div>
-</section>
-
-<section class="gov-banner">
-  <h2 data-i18n="gov.title">🏛️ Sarkari Naukri &amp; Defence Exams</h2>
-  <p data-i18n="gov.sub">Prepare for UPSC, BPSC, AFCAT, CDS, NDA, SSC and Banking jobs with verified government openings.</p>
-  <a href="jobs.html?cat=Government"><button class="hero-btn2" data-i18n="hero.browse">View Govt Jobs</button></a>
-</section>
-
-<section class="section-block">
-  <h2 class="section-title" data-i18n="featured.title">🔥 Featured Jobs</h2>
-  <p class="section-sub" data-i18n="featured.sub">Handpicked opportunities from top employers</p>
-  <section id="jobContainer" class="jobs"></section>
-</section>
-
-<section class="section-block skills-section">
-  <h2 class="section-title" data-i18n="skills.title">🛠️ Skills in Demand</h2>
-  <p class="section-sub" data-i18n="skills.sub">Trending skills that employers are hiring for in 2026</p>
-  <div id="skillsContainer" class="skills-grid"></div>
-  <div class="center-btn">
-    <a href="learn.html"><button class="hero-btn2" data-i18n="skills.start">Start Learning</button></a>
-  </div>
-</section>
-
-<section class="learn-cta">
-  <h2 data-i18n="learncta.title">🚀 Learn Something New Today</h2>
-  <p data-i18n="learncta.sub">Explore free courses in B.Tech, BCA, BBA, B.Com, Journalism and Event Management. Build in-demand skills and boost your career.</p>
-  <div class="learn-preview-grid">
-    <a href="learn.html" class="learn-preview">
-      <span class="lp-icon">💻</span>
-      <span class="lp-name">B.Tech</span>
-      <span class="lp-sub">Computer Science &amp; Engineering</span>
-    </a>
-    <a href="learn.html" class="learn-preview">
-      <span class="lp-icon">📈</span>
-      <span class="lp-name">BBA</span>
-      <span class="lp-sub">Business &amp; Management</span>
-    </a>
-    <a href="learn.html" class="learn-preview">
-      <span class="lp-icon">💰</span>
-      <span class="lp-name">B.Com</span>
-      <span class="lp-sub">Commerce &amp; Finance</span>
-    </a>
-    <a href="learn.html" class="learn-preview">
-      <span class="lp-icon">🎪</span>
-      <span class="lp-name">Event Mgmt</span>
-      <span class="lp-sub">Planning &amp; Hospitality</span>
-    </a>
-  </div>
-  <a href="learn.html"><button class="hero-btn2">Explore All Courses</button></a>
-</section>
-
-<section class="section-block">
-  <h2 class="section-title" data-i18n="why.title">Why Choose Udyog Saarthi?</h2>
-  <div class="dashboard">
-    <div class="stat-card">
-      <h3 data-i18n="why.verified">Verified Jobs</h3>
-      <p>5,000+</p>
-    </div>
-    <div class="stat-card">
-      <h3 data-i18n="why.companies">Companies</h3>
-      <p>1,200+</p>
-    </div>
-    <div class="stat-card">
-      <h3 data-i18n="why.seekers">Job Seekers</h3>
-      <p>2,50,000+</p>
-    </div>
-    <div class="stat-card">
-      <h3 data-i18n="why.exams">Govt. Exams</h3>
-      <p>50+</p>
-    </div>
-  </div>
-</section>
-
-<section class="section-block">
-  <h2 class="section-title" data-i18n="how.title">How It Works</h2>
-  <div class="steps">
-    <div class="step">
-      <span class="step-num">1</span>
-      <h3 data-i18n="how.step1">Create Your Profile</h3>
-      <p data-i18n="how.step1d">Register and build your professional profile in minutes.</p>
-    </div>
-    <div class="step">
-      <span class="step-num">2</span>
-      <h3 data-i18n="how.step2">Search &amp; Save Jobs</h3>
-      <p>Browse thousands of verified jobs and save your favourites.</p>
-    </div>
-    <div class="step">
-      <span class="step-num">3</span>
-      <h3 data-i18n="how.step3">Apply &amp; Track</h3>
-      <p>Apply with one click and track your applications easily.</p>
-    </div>
-    <div class="step">
-      <span class="step-num">4</span>
-      <h3 data-i18n="how.step4">Learn &amp; Grow</h3>
-      <p>Upskill with free courses to stand out from the crowd.</p>
-    </div>
-  </div>
-</section>
+</div>
+<!-- ==================== END PAGE 2 ==================== -->
 
 <footer>
   <p>&copy; 2026 Udyog Saarthi</p>
@@ -227,8 +253,10 @@
 <script src="nav.js"></script>
 <script src="theme.js"></script>
 <script src="accessibility.js"></script>
+<script src="db.js"></script>
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script>if (window.DB) window.DB.init();</script>
 <script src="sw-register.js"></script>
 </body>
 </html>
